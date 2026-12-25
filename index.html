@@ -26,7 +26,7 @@ main{padding:14px 16px calc(env(safe-area-inset-bottom) + 108px)}h1{font-size:25
 .tick b{display:block;font-weight:600}.tick small{color:var(--sub);font-size:14px;display:block}.on .tick i{background:var(--hot);border-color:var(--hot);color:#2a1508;font-weight:700}.on .tick b{color:var(--hot)}
 .how{padding:0 16px;color:var(--sub);font-size:14px}.cue{grid-column:1/-1;margin:0;padding:0 16px 14px 58px;color:var(--ink);font-size:15px}
 #sore{display:block;margin:14px auto 0;color:var(--sub);padding:10px 16px;border:1px solid var(--line);border-radius:22px;font-size:15px}
-#sync{text-align:center;color:var(--sub);font-size:13px;margin:16px 0 0}#keep{display:flex;justify-content:center;gap:12px;margin:6px 0 18px}#keep button{color:var(--sub);font-size:14px;padding:10px 14px;text-decoration:underline;text-underline-offset:3px}#box{width:calc(100% - 40px);max-width:480px;border:0;border-radius:18px;padding:18px;background:var(--card);color:var(--ink)}#box::backdrop{background:#0009}#box p{margin:0 0 10px;font-weight:600}#box textarea{width:100%;font:16px/1.4 inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;resize:none;-webkit-user-select:text;user-select:text}#box div{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}#box button{padding:11px 20px;border-radius:14px}#yes{background:var(--hot);color:#2a1508;font-weight:700}
+#sync{text-align:center;color:var(--sub);font-size:13px;margin:16px 0 0}#keep{display:flex;justify-content:center;gap:4px;margin:6px 0 18px}#keep button{color:var(--sub);font-size:14px;padding:10px 14px;text-decoration:underline;text-underline-offset:3px}dialog{width:calc(100% - 40px);max-width:480px;border:0;border-radius:18px;padding:18px;background:var(--card);color:var(--ink)}dialog::backdrop{background:#0009}dialog p{margin:0 0 10px;font-weight:600}dialog textarea,dialog input{width:100%;font:16px/1.4 inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;resize:none;-webkit-user-select:text;user-select:text}dialog div{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}dialog button{padding:11px 20px;border-radius:14px}#yes,#kyes{background:var(--hot);color:#2a1508;font-weight:700}
 #src{text-align:center;color:var(--sub);font-size:12px;margin:0}#src a{color:inherit}
 #bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(env(safe-area-inset-bottom) + 12px);background:linear-gradient(#1a222900,#1a2229 32%);pointer-events:none}
 #all{pointer-events:auto;display:block;width:100%;max-width:528px;margin:0 auto;text-align:center;background:var(--hot);color:#2a1508;font-weight:700;font-size:18px;border-radius:18px;padding:15px}#all:active{transform:scale(.98)}#all:disabled{background:var(--card);color:var(--gold)}
@@ -35,8 +35,9 @@ main{padding:14px 16px calc(env(safe-area-inset-bottom) + 108px)}h1{font-size:25
 </style></head><body>
 <div id="stage"><div id="lit"><b class="num" id="pct">0%</b><span>身体点亮</span></div><p id="wait">身体正在下载，约 2 MB，只有第一次要等<br>现在就可以先打卡</p><button id="turn">看背面</button><div id="gain" role="status"></div><div id="chip"></div></div>
 <div id="week"></div>
-<main><div id="add">点浏览器的“分享”，选“添加到主屏幕”，以后从桌面图标打开。</div><h1 id="title"></h1><p id="sub"></p><div id="back2"></div><div id="list"></div><button id="sore"></button><p id="sync"></p><div id="keep"><button id="copy">复制备份</button><button id="paste">恢复备份</button></div><p id="src">立体模型来自 <a target="_blank" rel="noopener" href="https://www.z-anatomy.com/">Z-Anatomy</a>（<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a>），源自 BodyParts3D, © The Database Center for Life Science。做了减面和重新上色，改动后的模型同样按 CC BY-SA 4.0 提供。三维显示用 three.js（MIT）。</p></main>
+<main><div id="add">点浏览器的“分享”，选“添加到主屏幕”，以后从桌面图标打开。</div><h1 id="title"></h1><p id="sub"></p><div id="back2"></div><div id="list"></div><button id="sore"></button><p id="sync"></p><div id="keep"><button id="copy">复制备份</button><button id="paste">恢复备份</button><button id="cloud">云端备份</button></div><p id="src">立体模型来自 <a target="_blank" rel="noopener" href="https://www.z-anatomy.com/">Z-Anatomy</a>（<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a>），源自 BodyParts3D, © The Database Center for Life Science。做了减面和重新上色，改动后的模型同样按 CC BY-SA 4.0 提供。三维显示用 three.js（MIT）。</p></main>
 <dialog id="box"><p>把之前复制的备份粘贴到这里</p><textarea rows="5" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="备份内容"></textarea><div><button id="no">取消</button><button id="yes">恢复</button></div></dialog>
+<dialog id="kbox"><p>把云端钥匙填在这里</p><input type="text" style="-webkit-text-security:disc" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="云端钥匙"><div><button id="kno">取消</button><button id="kyes">连上</button></div></dialog>
 <div id="bar"><button id="all"></button></div>
 <script>// region 分区；layer 1 表层 2 中层 3 深层；v 看哪面 f 前 b 后 s 侧；one 只聚焦一侧；main 大块、值得专门练
 const REGIONS=[['neck','头颈'],['shoulder','肩'],['chest','胸'],['back','背'],['arm','上臂'],['forearm','前臂和手'],['core','腰腹'],['hip','臀和髋'],['thigh','大腿'],['leg','小腿和脚']];
@@ -256,18 +257,33 @@ const level=x=>x>0?Math.min(10,1+Math.floor(10*(1-Math.exp(-x/300)))):0;
 /* 恢复备份：先挑出看得懂的，再把手机里没有的加回来，手机里的一条不少 */
 function clean(o,ex){const d={},a=o&&typeof o==='object'&&o.days;if(!a||typeof a!=='object')return null;for(const k in a){const r=a[k];if(/^20\d\d-\d\d-\d\d$/.test(k)&&key(day(k))===k&&r&&Array.isArray(r.e))d[k]={e:[...new Set(r.e)].filter(i=>typeof i==='string'&&Object.hasOwn(ex,i)),s:r.s?1:0}}return Object.keys(d).length?{v:1,days:d}:null}
 function merge(a,b){const d={...a.days};let n=0;for(const k in b.days){const h=d[k]||{e:[],s:b.days[k].s},m=b.days[k].e.filter(i=>!h.e.includes(i));if(m.length){d[k]={e:[...h.e,...m],s:h.s};n++}}return{S:{v:1,days:d},n}}
+/* 云端备份，传一次。手机是正本，直接盖过去；第一次连、或者云端被别处改过（编号对不上），先取下来把手机里没有的加回来再传。
+   发出去前先把编号作废，收到成功回执才记新的：没收到回执时，下次会先看云端；云端要是这台手机自己发过的内容，就不合并，免得撤销过的又跑回来。
+   c 记着钥匙 t、云端文件编号 sha、上次传成的内容 sent、最后一次发出去的内容 tried（可能传到了但没收到回执）；api(方法,内容) 返回 {s:状态码,j:结果}，连不上是 0 */
+async function push(c,api,get,set,ex){
+  const fail=n=>n===401||n===403||n===404?'bad':'later';
+  for(let i=0;i<4;i++){
+    if(c.sha&&JSON.stringify(get())===c.sent)return'ok';
+    if(!c.sha){const g=await api('GET');
+      if(g.s===200){c.sha=g.j.sha;let o=null;try{const w=atob(g.j.content.replace(/\s/g,''));if(w!==c.tried&&w!==c.sent)o=clean(JSON.parse(w),ex)}catch(e){}if(o){const m=merge(get(),o);if(m.n)set(m.S)}}
+      else if(g.s!==404)return fail(g.s)} // 404 是还没有这个文件；没权限的话下面写的时候会报
+    const t=c.tried=JSON.stringify(get()),sha=c.sha;c.sha='';const p=await api('PUT',{message:'打卡 '+bjDay(),content:btoa(t),...(sha?{sha}:{})});
+    if(p.s===200||p.s===201){c.sha=p.j.content.sha;c.sent=t}else if(p.s!==409&&p.s!==422)return fail(p.s)}
+  return'later'}
 </script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s),X=Object.fromEntries([...EX,...CARDIO].map(e=>[e.id,e])),U=Object.fromEntries(UNITS.map(u=>[u.id,u]));
-let S={v:1,days:{}},today=bjDay(),cur=today,open=null,B=null,turned=false;
-try{const x=JSON.parse(localStorage.getItem('light-body-log'));if(x&&x.days)S=x}catch(e){}
+let S={v:1,days:{}},C={t:'',sha:'',sent:'',bad:0},today=bjDay(),cur=today,open=null,B=null,turned=false,had=false;
+try{const x=JSON.parse(localStorage.getItem('light-body-log'));if(x&&x.days){S=x;had=true}}catch(e){}
+try{const x=JSON.parse(localStorage.getItem('light-body-cloud'));if(x&&x.t)C=x}catch(e){}
+if(!had)C.sha=C.sent=C.tried=''; // 手机里的记录没了：先从云端取回来，不能拿空的盖过去
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
 /* 计划里会练到的所有肌肉，算百分比用 */
 const TR=new Set();for(const k of KINDS)for(const i of plan(k).items){X[i.id].p.forEach(u=>TR.add(u));X[i.id].s.forEach(u=>TR.add(u))}
 const save=()=>{try{localStorage.setItem('light-body-log',JSON.stringify(S));return true}catch(e){alert('手机没存上这次打卡，可能是空间满了。先点最下面的“复制备份”存到备忘录。');return false}};
 const rec=k=>S.days[k]||{e:[],s:0};
-function put(k,r){S.days[k]={e:r.e,s:r.s?1:0};save();$('#chip').style.display='none';draw()}
+function put(k,r){S.days[k]={e:r.e,s:r.s?1:0};save();$('#chip').style.display='none';draw();sync(2000)}
 function draw(){
   const r=rec(cur),P=plan(cur,r.s),x=xp(S,X),two=comeback(S,cur),has=r.e.length>0;
   const pc=[...TR].reduce((a,u)=>a+1-Math.exp(-(x[u]||0)/300),0)/TR.size*100;$('#pct').textContent=(pc>=10?Math.round(pc):pc?Math.max(.1,pc).toFixed(1):0)+'%';
@@ -290,17 +306,31 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
   else if(b.id==='copy'){if(!Object.keys(S.days).some(k=>done(S,k)))return say('还没有打卡，先不用备份');navigator.clipboard.writeText(JSON.stringify(S)).then(()=>say('已复制，粘贴到备忘录里存着'),()=>say('没复制成功，再点一次'))}
   else if(b.id==='paste'){$('#box textarea').value='';$('#box').showModal()}
   else if(b.id==='no')$('#box').close();
-  else if(b.id==='yes'){const t=$('#box textarea').value;$('#box').close();let o=null;try{o=clean(JSON.parse(t),X)}catch(e){}if(!o)return say('这段内容不是打卡备份，手机里的记录没动');const m=merge(S,o);if(!m.n)return say('备份里的打卡手机上都有，不用恢复');S=m.S;const ok=save();draw();if(ok)say('恢复好了，补回 '+m.n+' 天')}
+  else if(b.id==='yes'){const t=$('#box textarea').value;$('#box').close();let o=null;try{o=clean(JSON.parse(t),X)}catch(e){}if(!o)return say('这段内容不是打卡备份，手机里的记录没动');const m=merge(S,o);if(!m.n)return say('备份里的打卡手机上都有，不用恢复');S=m.S;const ok=save();draw();sync(2000);if(ok)say('恢复好了，补回 '+m.n+' 天')}
+  else if(b.id==='cloud'){$('#kbox p').textContent=C.t?'已经连着云端。要换钥匙就填新的':'把云端钥匙填在这里';$('#kbox input').value='';$('#kbox').showModal()}
+  else if(b.id==='kno')$('#kbox').close();
+  else if(b.id==='kyes'){const t=$('#kbox input').value.trim();$('#kbox').close();if(!t)return sync(0);if(!/^github_pat_\w{30,}$/.test(t))return say('这不是云端钥匙，开头应该是 github_pat_');link(t)}
   else if(b.id==='turn'&&B)B.face(turned?'f':'b')});
 function facing(back){turned=back;$('#turn').textContent=back?'看正面':'看背面'}
 function info(u){const c=$('#chip');if(!u){c.style.display='none';return}const x=xp(S,X)[u]||0,l=level(x),need=n=>-300*Math.log(1-n/10),lo=l>1?need(l-1):0,hi=l<10?need(Math.max(1,l)):x;
   c.innerHTML=`<div><b>${U[u].zh}</b><span class="num">${l?'等级 '+l:'还没点亮'}</span></div><small>${l>=10?'满级了':!TR.has(u)?'计划里没有专门练它的动作':!l?'做一次练到它的动作就会亮':'再 '+Math.max(1,Math.ceil(hi-x))+' 点经验升级'}</small><i><u style="width:${l>=10?100:Math.round((x-lo)/(hi-lo)*100)}%"></u></i>`;c.style.display='block'}
-let off='';function say(t){$('#sync').textContent=t||'打卡只存在这台手机里，删掉桌面图标就没了。'+off}
+/* 底部提示：带内容的是临时提示，留 5 秒；不带内容就显示现在的存放情况 */
+let off='',tip=0,going=0;
+function say(t){if(t){tip=Date.now()+5000;setTimeout(say,5050)}else if(Date.now()<tip)return;
+  $('#sync').textContent=t||(!C.t?'打卡只存在这台手机里，删掉桌面图标就没了。':C.bad?'云端钥匙用不了了，打卡先存在手机里。点“云端备份”换一把。':C.sha&&JSON.stringify(S)===C.sent?'打卡已经存到云端。':going?'正在存到云端…':'打卡存在手机里，还没传到云端，下次打开会再传。')+off}
+/* 云端备份：一次只跑一个，排着队来 */
+let line=Promise.resolve(),timer=0;
+const api=t=>async(method,body)=>{if(body)keepC();try{const r=await fetch('https://api.github.com/repos/luoshu123/light-body-log/contents/log.json',{method,cache:'no-store',headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json'},body:body&&JSON.stringify(body),signal:AbortSignal.timeout(20000)});return{s:r.status,j:await r.json()}}catch(e){return{s:0}}};
+const up=c=>push(c,api(c.t),()=>S,n=>{S=n;save();draw()},X);
+const keepC=()=>{try{localStorage.setItem('light-body-cloud',JSON.stringify(C))}catch(e){}};
+function sync(wait){if(!C.t)return;clearTimeout(timer);going=1;say();timer=setTimeout(()=>{timer=0;line=line.then(async()=>{const c=C,r=await up(c);if(c===C){C.bad=r==='bad'?1:0;keepC()}}).catch(e=>console.error(e)).then(()=>{if(!timer)going=0;say()})},wait)}
+/* 填了新钥匙：先试一次，能用才换上 */
+function link(t){say('正在连云端…');line=line.then(async()=>{const c={t,sha:'',sent:'',bad:0},n=()=>Object.keys(S.days).filter(k=>done(S,k)).length,a=n(),r=await up(c);if(r!=='ok')return say(r==='bad'?'这把钥匙用不了，没有换上':'连不上云端，等会儿再试');C=c;keepC();say(n()>a?'连上云端了，补回 '+(n()-a)+' 天打卡':'连上云端了，以后打卡自动存一份')}).catch(e=>console.error(e))}
 /* 新版本在后台下载好以后，下次切回来时换上，用着的时候不会突然刷新 */
 let reg=null,swap=false;
-document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(reg&&reg.waiting){swap=true;return reg.waiting.postMessage('SKIP')}if(reg)reg.update().catch(()=>{});const n=bjDay();if(n!==today){today=cur=n;draw()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(timer)sync(0);return}sync(500);if(reg&&reg.waiting){swap=true;return reg.waiting.postMessage('SKIP')}if(reg)reg.update().catch(()=>{});const n=bjDay();if(n!==today){today=cur=n;draw()}});
 if(navigator.standalone===false)$('#add').style.display='block';
-draw();say();
+draw();say();sync(1000);addEventListener('online',()=>sync(500));
 /* 身体下载完再装离线缓存，两边用同一份，不下两遍 */
 function offline(){if('serviceWorker'in navigator){navigator.serviceWorker.addEventListener('controllerchange',()=>{if(swap)location.reload()});navigator.serviceWorker.register('sw.js').then(r=>reg=r).catch(()=>{});navigator.serviceWorker.ready.then(()=>{off='断网也能打开。';say()})}}
 const sc=document.createElement('script');sc.src='body.js?abb7c3984b';sc.onload=()=>{$('#wait').remove();offline();try{B=initBody($('#stage'),{pick:info,facing});draw()}catch(e){console.error(e);$('#turn').style.display='none';$('#gain').style.bottom='45%'}};sc.onerror=()=>{$('#turn').style.display='none';$('#wait').textContent='身体没下载下来，不影响打卡，下次打开再试'};document.body.append(sc);
