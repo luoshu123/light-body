@@ -11,6 +11,7 @@ body::before{content:"";position:fixed;z-index:9;top:0;left:0;right:0;height:env
 #stage{position:relative;height:min(47vh,460px);touch-action:pan-y;overflow:hidden}#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #lit{position:absolute;left:20px;top:14px;pointer-events:none}#lit b{display:block;font-size:46px;line-height:1;font-weight:700}#lit span{color:var(--sub);font-size:14px}
 #turn{position:absolute;right:16px;top:14px;background:#253039cc;border-radius:20px;padding:9px 16px;font-size:15px}
+#wait{position:absolute;left:0;right:0;top:44%;margin:0;padding:0 24px;text-align:center;color:var(--sub);font-size:15px;animation:late 1s .4s both}@keyframes late{from{opacity:0}}
 #gain{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-weight:600;color:var(--gold);opacity:0;pointer-events:none;padding:0 20px;text-shadow:0 1px 6px #1a2229}
 #gain.on{animation:up 2.2s ease-out}@keyframes up{0%{opacity:0;transform:translateY(12px)}12%,70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
 #chip{position:absolute;left:16px;right:16px;bottom:10px;background:#253039f2;border-radius:14px;padding:10px 14px;display:none}#chip div{display:flex;justify-content:space-between;gap:12px}#chip small{color:var(--sub);font-size:14px}
@@ -32,7 +33,7 @@ main{padding:14px 16px calc(env(safe-area-inset-bottom) + 108px)}h1{font-size:25
 #add{display:none;background:var(--card);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:15px}
 @media(prefers-reduced-motion:reduce){#gain.on{animation-name:show}@keyframes show{0%,80%{opacity:1}100%{opacity:0}}}
 </style></head><body>
-<div id="stage"><div id="lit"><b class="num" id="pct">0%</b><span>身体点亮</span></div><button id="turn">看背面</button><div id="gain" role="status"></div><div id="chip"></div></div>
+<div id="stage"><div id="lit"><b class="num" id="pct">0%</b><span>身体点亮</span></div><p id="wait">身体正在下载，约 2 MB，只有第一次要等<br>现在就可以先打卡</p><button id="turn">看背面</button><div id="gain" role="status"></div><div id="chip"></div></div>
 <div id="week"></div>
 <main><div id="add">点浏览器的“分享”，选“添加到主屏幕”，以后从桌面图标打开。</div><h1 id="title"></h1><p id="sub"></p><div id="back2"></div><div id="list"></div><button id="sore"></button><p id="sync"></p><div id="keep"><button id="copy">复制备份</button><button id="paste">恢复备份</button></div><p id="src">立体模型来自 <a target="_blank" rel="noopener" href="https://www.z-anatomy.com/">Z-Anatomy</a>（<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a>），源自 BodyParts3D, © The Database Center for Life Science。做了减面和重新上色，改动后的模型同样按 CC BY-SA 4.0 提供。三维显示用 three.js（MIT）。</p></main>
 <dialog id="box"><p>把之前复制的备份粘贴到这里</p><textarea rows="5" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="备份内容"></textarea><div><button id="no">取消</button><button id="yes">恢复</button></div></dialog>
@@ -300,6 +301,7 @@ let reg=null,swap=false;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(reg&&reg.waiting){swap=true;return reg.waiting.postMessage('SKIP')}if(reg)reg.update().catch(()=>{});const n=bjDay();if(n!==today){today=cur=n;draw()}});
 if(navigator.standalone===false)$('#add').style.display='block';
 draw();say();
-if('serviceWorker'in navigator){navigator.serviceWorker.addEventListener('controllerchange',()=>{if(swap)location.reload()});navigator.serviceWorker.register('sw.js').then(r=>reg=r).catch(()=>{});navigator.serviceWorker.ready.then(()=>{off='断网也能打开。';say()})}
-const sc=document.createElement('script');sc.src='body.js?420a045628';sc.onload=()=>{try{B=initBody($('#stage'),{pick:info,facing});draw()}catch(e){console.error(e);$('#turn').style.display='none';$('#gain').style.bottom='45%'}};sc.onerror=()=>$('#turn').style.display='none';document.body.append(sc);
+/* 身体下载完再装离线缓存，两边用同一份，不下两遍 */
+function offline(){if('serviceWorker'in navigator){navigator.serviceWorker.addEventListener('controllerchange',()=>{if(swap)location.reload()});navigator.serviceWorker.register('sw.js').then(r=>reg=r).catch(()=>{});navigator.serviceWorker.ready.then(()=>{off='断网也能打开。';say()})}}
+const sc=document.createElement('script');sc.src='body.js?abb7c3984b';sc.onload=()=>{$('#wait').remove();offline();try{B=initBody($('#stage'),{pick:info,facing});draw()}catch(e){console.error(e);$('#turn').style.display='none';$('#gain').style.bottom='45%'}};sc.onerror=()=>{$('#turn').style.display='none';$('#wait').textContent='身体没下载下来，不影响打卡，下次打开再试'};document.body.append(sc);
 </script></body></html>
