@@ -370,7 +370,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
   else if(b.id==='kno')$('#kbox').close();
   else if(b.id==='kyes'){const t=$('#kbox input').value.trim();$('#kbox').close();if(!t)return sync(0);if(!/^github_pat_\w{30,}$/.test(t))return say('这不是云端钥匙，开头应该是 github_pat_');link(t)}
   else if(['snap','pick','word'].includes(b.id)&&!C.t)alert('要先连上云端才能估热量。点最下面的“云端备份”填钥匙。');
-  else if(b.id==='snap'||b.id==='pick'){picking=true;$(b.id==='snap'?'#cam':'#pic').click()}
+  else if(b.id==='snap'||b.id==='pick'){clearTimeout(pt);picking=true;$(b.id==='snap'?'#cam':'#pic').click()}
   else if(b.id==='word')ask('','吃了什么，写清楚分量，比如：一碗牛肉面、一个卤蛋');
   else if(b.dataset.f){fopen=fopen===b.dataset.f?'':b.dataset.f;draw()}
   else if(b.dataset.fe)ask(b.dataset.fe,'哪里不对，写一句，比如：饭只吃了一半');
@@ -392,14 +392,15 @@ const api=c=>(method,body)=>{if(body&&c===C)keepC();return gh(c.t,'log.json',met
 const cnt=()=>Object.keys(S.days).filter(k=>done(S,k)).length,up=c=>push(c,api(c),()=>S,n=>{const a=cnt();S=n;got+=cnt()-a;save();draw()},X);
 /* 排队跑一个；going 是还没跑完的个数 */
 function run(f){going++;line=line.then(f).catch(e=>console.error(e)).then(()=>{going--;say()})}
-function sync(wait){if(!C.t)return;clearTimeout(timer);const go=()=>{timer=0;run(async()=>{const r=await up(C);C.bad=r==='bad'?1:0;keepC()})};if(wait)timer=setTimeout(go,wait);else go();say()} // 切到后台时 wait 是 0，当场就发
+/* 打卡没变时不会真的联网（same），那次的“成功”说明不了钥匙还能用 */
+function sync(wait){if(!C.t)return;clearTimeout(timer);const go=()=>{timer=0;run(async()=>{const same=C.sha&&JSON.stringify(S)===C.sent,r=await up(C);if(r==='bad')C.bad=1;else if(r==='ok'&&!same)C.bad=0;keepC()})};if(wait)timer=setTimeout(go,wait);else go();say()} // 切到后台时 wait 是 0，当场就发
 /* 填了新钥匙：先试一次，能用才换上 */
 function link(t){linking++;tip=0;say();run(async()=>{const c={t,sha:'',sent:'',tried:'',bad:0};got=0;const r=await up(c).finally(()=>linking--);if(r!=='ok')return say(r==='bad'?'这把钥匙用不了，没有换上':'连不上云端，等会儿再试');C=c;keepC();feed();say(got?'连上云端了，补回 '+got+' 天打卡':'连上云端了，以后打卡自动存一份')})}
 /* ---- 吃的 ----
    照片和说明先存进手机的待传队列，再传到 food/；电脑估好写回 food.json。
    F 是估好的，W 是手机上刚加、刚改、刚删还在等结果的：传上去后记下文件编号 jpg、json，结果里的编号对上了才算等到 */
 const UP='light-body-up:',ups=()=>Object.keys(localStorage).filter(k=>k.startsWith(UP)).sort(),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
-let F=cleanF(load('light-body-food',{}).e),W=load('light-body-wait',{}),ftag='',picking=false,fopen='',nid='',eye=0,left=0,sending=false;
+let F=cleanF(load('light-body-food',{}).e),W=load('light-body-wait',{}),ftag='',picking=false,pt=0,fopen='',nid='',eye=0,left=0,sending=false;
 const keep=(k,v)=>{try{localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v));return true}catch(e){return false}},gone=id=>(W[id]&&W[id].del)||(F[id]&&F[id].del);
 const live=()=>Object.fromEntries(Object.entries(F).filter(([id])=>!gone(id)));
 const b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s)));
@@ -418,8 +419,8 @@ const said=id=>(W[id]&&W[id].u)||(F[id]&&F[id].u)||'';
 const word=(id,n)=>(!id||n!==said(id))&&queue(id||newId(),'json',b64(JSON.stringify({n})),{u:n});
 function drop(id){fopen='';localStorage.removeItem(UP+'food/'+id+'.jpg');if(!F[id]&&W[id]&&!W[id].sent){localStorage.removeItem(UP+'food/'+id+'.json');delete W[id];keep('light-body-wait',W);return draw()}queue(id,'json',b64('{"del":1}'),{del:1})}
 /* 把队列传完，再等电脑的结果 */
-function feed(){if(!C.t)return;sending=ups().length>0;run(async()=>{for(const k of ups()){const path=k.slice(UP.length),id=path.slice(5,-path.split('.').pop().length-1),data=localStorage.getItem(k);let sha,ok=false;if(!data)continue;if(W[id]){W[id].sent=1;keep('light-body-wait',W)}
-    for(let i=0;i<4&&!ok;i++){const p=await gh(C.t,path,'PUT',{message:'吃的',content:data,...(sha?{sha}:{})});if(p.s===200||p.s===201){ok=true;if(W[id]&&p.j&&p.j.content&&localStorage.getItem(k)===data){W[id][path.split('.').pop()]=p.j.content.sha.slice(0,8);keep('light-body-wait',W)}}else if(p.s===401||p.s===403||p.s===404){C.bad=1;keepC();break}else if(p.s===409||p.s===422){const g=await gh(C.t,path,'GET');sha=g.s===200&&g.j?g.j.sha:undefined}else break}
+function feed(){if(!C.t)return;sending=ups().length>0;run(async()=>{if(!sending&&ups().length){sending=true;draw()}for(const k of ups()){const path=k.slice(UP.length),id=path.slice(5,-path.split('.').pop().length-1),data=localStorage.getItem(k);let sha,ok=false;if(!data)continue;if(W[id]){W[id].sent=1;keep('light-body-wait',W)}
+    for(let i=0;i<4&&!ok;i++){const p=await gh(C.t,path,'PUT',{message:'吃的',content:data,...(sha?{sha}:{})});if(p.s===200||p.s===201){ok=true;if(C.bad){C.bad=0;keepC()}if(W[id]&&p.j&&p.j.content&&localStorage.getItem(k)===data){W[id][path.split('.').pop()]=p.j.content.sha.slice(0,8);keep('light-body-wait',W)}}else if(p.s===401||p.s===403||p.s===404){C.bad=1;keepC();break}else if(p.s===409||p.s===422){const g=await gh(C.t,path,'GET');sha=g.s===200&&g.j?g.j.sha:undefined}else break}
     if(!ok)break;if(localStorage.getItem(k)===data)localStorage.removeItem(k)}
   sending=false;watch()})}
 const mine=id=>localStorage.getItem(UP+'food/'+id+'.jpg')||localStorage.getItem(UP+'food/'+id+'.json');
@@ -449,7 +450,7 @@ $('#kbox').addEventListener('close',()=>$('#kbox input').value='');
 let reg=null,swap=false;
 document.addEventListener('visibilitychange',()=>{if(document.hidden){for(const a of WC)if(document.activeElement===$(a[0]))weigh(...a);if(timer)sync(0);return} // 填完体重直接锁屏，也要存上
   sync(500);feed();const n=bjDay();if(n!==today){today=cur=n;if(mon)mon=n.slice(0,7);draw()}
-  if(picking)return setTimeout(()=>picking=false,5000); // 刚拍完照回来，这时换新版会把照片弄丢；有时系统不通知“取消了”，5 秒后自己放开
+  if(picking){clearTimeout(pt);pt=setTimeout(()=>picking=false,5000);return} // 刚拍完照回来，这时换新版会把照片弄丢；有时系统不通知“取消了”，5 秒后自己放开
   if(reg&&reg.waiting){swap=true;return reg.waiting.postMessage('SKIP')}if(reg)reg.update().catch(()=>{})});
 if(navigator.standalone===false)$('#add').style.display='block';
 draw();say();sync(1000);feed();addEventListener('online',()=>{sync(500);feed()});
