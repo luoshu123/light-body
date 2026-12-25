@@ -233,7 +233,7 @@ function plan(k,sore){
   if(w===4)return{t:'休息',d:'不用打卡，走走路也会亮一点',rest:1,items:[L('walk','想走就走')]};
   if(w===0)return{t:'休息和复盘',d:'量腰围，算这周体重平均数',rest:1,items:[L('walk','想走就走')]};
   const n=k<'2027-01-15'?2:3; // 前两周每个动作 2 组
-  const items=[L('bss',n+' 组，每条腿 8～12 个'),L('pushup',n+' 组，8～15 个'),L('bandpull',n+' 组，10～15 个'),L('bandrow',n+' 组，12～20 个'),L('bridge',(n===2?'2':'2～3')+' 组，8～15 个'),L('lateral',n+' 组，12～15 个'),L('pullapart','2 组，15～20 个'),L('curl','2 组，12～20 个，有时间再做'),L('ohext','2 组，12～20 个，有时间再做')];
+  const items=[L('bss',n+' 组，每条腿 8～12 个'),L('pushup',n+' 组，8～15 个'),L('bandpd',n+' 组，10～15 个'),L('bandrow',n+' 组，12～20 个'),L('bridge',(n===2?'2':'2～3')+' 组，8～15 个'),L('lateral',n+' 组，12～15 个'),L('pullapart','2 组，15～20 个'),L('curl','2 组，12～20 个，有时间再做'),L('ohext','2 组，12～20 个，有时间再做')];
   if(k<'2027-02-01')items.push(L('deadbug','2 组，每边 8～12 个'),L('birddog','2 组，每边 8 个'),L('plank','2 组，20～40 秒'),L('sideplank','2 组，每边 20～30 秒'));
   else items.push(L('crunch','3 组，12～20 个'),L('revcrunch','3 组，10～15 个'),L('sideplank','2 组，每边 20～30 秒'));
   return{t:'力量和腹肌',d:'每组留 2～3 个的余力',items};
@@ -301,5 +301,5 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(r
 if(navigator.standalone===false)$('#add').style.display='block';
 draw();say();
 if('serviceWorker'in navigator){navigator.serviceWorker.addEventListener('controllerchange',()=>{if(swap)location.reload()});navigator.serviceWorker.register('sw.js').then(r=>reg=r).catch(()=>{});navigator.serviceWorker.ready.then(()=>{off='断网也能打开。';say()})}
-const sc=document.createElement('script');sc.src='body.js?9a536afffa';sc.onload=()=>{try{B=initBody($('#stage'),{pick:info,facing});draw()}catch(e){console.error(e);$('#turn').style.display='none';$('#gain').style.bottom='45%'}};sc.onerror=()=>$('#turn').style.display='none';document.body.append(sc);
+const sc=document.createElement('script');sc.src='body.js?420a045628';sc.onload=()=>{try{B=initBody($('#stage'),{pick:info,facing});draw()}catch(e){console.error(e);$('#turn').style.display='none';$('#gain').style.bottom='45%'}};sc.onerror=()=>$('#turn').style.display='none';document.body.append(sc);
 </script></body></html>

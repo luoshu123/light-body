@@ -1,5 +1,5 @@
 // 把页面整个存在手机里，断网也能打开
-const V='light-body-9a536afffa',FILES=['./','body.js?9a536afffa','icon.png'];
+const V='light-body-420a045628',FILES=['./','body.js?420a045628','icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(u=>new Request(u,{cache:'reload'}))))));
 // 旧页面还开着就先等着，页面说可以换了再换，免得旧页面配上新脚本
 self.addEventListener('message',e=>{if(e.data==='SKIP')self.skipWaiting()});
