@@ -8,15 +8,18 @@ html{background:var(--bg)}body{margin:0;color:var(--ink);font:17px/1.45 -apple-s
 button{font:inherit;color:inherit;border:0;background:none;padding:0;text-align:left;cursor:pointer}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 body::before{content:"";position:fixed;z-index:9;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg)}
 .num{font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui;font-variant-numeric:tabular-nums}
-#stage{position:relative;height:min(47vh,460px);touch-action:pan-y;overflow:hidden}#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stage{position:relative;height:min(45vh,440px);touch-action:pan-y;overflow:hidden}#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #lit{position:absolute;left:20px;top:14px;pointer-events:none}#lit b{display:block;font-size:46px;line-height:1;font-weight:700}#lit span{color:var(--sub);font-size:14px}
-#turn{position:absolute;right:16px;top:14px;background:#253039cc;border-radius:20px;padding:9px 16px;font-size:15px}
+#turn,#calbtn{position:absolute;right:16px;top:14px;background:#253039cc;border-radius:20px;padding:9px 16px;font-size:15px}
+#calbtn{top:64px}
 #wait{position:absolute;left:0;right:0;top:44%;margin:0;padding:0 24px;text-align:center;color:var(--sub);font-size:15px;animation:late 1s .4s both}@keyframes late{from{opacity:0}}
 #gain{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-weight:600;color:var(--gold);opacity:0;pointer-events:none;padding:0 20px;text-shadow:0 1px 6px #1a2229}
 #gain.on{animation:up 2.2s ease-out}@keyframes up{0%{opacity:0;transform:translateY(12px)}12%,70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
 #chip{position:absolute;left:16px;right:16px;bottom:10px;background:#253039f2;border-radius:14px;padding:10px 14px;display:none}#chip div{display:flex;justify-content:space-between;gap:12px}#chip small{color:var(--sub);font-size:14px}
 #chip i{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}#chip i u{display:block;height:100%;background:var(--hot)}
-#week{display:grid;grid-template-columns:repeat(7,1fr);padding:6px 12px 2px}#week button{display:grid;justify-items:center;gap:4px;font-size:13px;color:var(--sub);padding:5px 0}
+#week,#wd{display:grid;grid-template-columns:repeat(7,1fr);padding:6px 12px 2px}#week button{display:grid;justify-items:center;gap:4px;font-size:13px;color:var(--sub);padding:5px 0}#week small{font-size:12px;line-height:1.2;color:var(--sub);margin-top:4px}#week .str{color:var(--ink)}#week .run{color:#8fc7ff}#week .swi{color:#7fe0c8}#week button:disabled{opacity:.35}
+#calbar,#wd{display:none}#calbar{align-items:center;padding:8px 12px 0}#calbar button{padding:9px 14px;font-size:15px;color:var(--sub)}#calbar button:disabled{opacity:.3}#prev,#next{font-size:22px!important;line-height:1}#mon{min-width:118px;text-align:center}#shut{margin-left:auto;background:var(--card);border-radius:20px;color:var(--ink)!important}#wd{justify-items:center;font-size:13px;color:var(--sub);padding-bottom:0}
+.cal #stage{display:none}.cal #calbar{display:flex}.cal #wd{display:grid}.cal #week .now i{border-color:var(--gold);color:var(--gold)}.cal #week .now.ok i{color:#2a1508}
 #week i{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:14px;color:var(--ink)}#week .rest i{border-style:dashed}#week .ok i{background:var(--hot);border-color:var(--hot);color:#2a1508;font-weight:700}
 #week [aria-pressed=true]{color:var(--ink);font-weight:600}#week [aria-pressed=true] i{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
 main{padding:14px 16px calc(env(safe-area-inset-bottom) + 108px)}h1{font-size:25px;margin:0;font-weight:700}#sub{color:var(--sub);margin:1px 0 12px}
@@ -29,11 +32,12 @@ main{padding:14px 16px calc(env(safe-area-inset-bottom) + 108px)}h1{font-size:25
 #sync{text-align:center;color:var(--sub);font-size:13px;margin:16px 0 0}#keep{display:flex;justify-content:center;gap:4px;margin:6px 0 18px}#keep button{color:var(--sub);font-size:14px;padding:10px 14px;text-decoration:underline;text-underline-offset:3px}dialog{width:calc(100% - 40px);max-width:480px;border:0;border-radius:18px;padding:18px;background:var(--card);color:var(--ink)}dialog::backdrop{background:#0009}dialog p{margin:0 0 10px;font-weight:600}dialog textarea,dialog input{width:100%;font:16px/1.4 inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;resize:none;-webkit-user-select:text;user-select:text}dialog div{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}dialog button{padding:11px 20px;border-radius:14px}#yes,#kyes{background:var(--hot);color:#2a1508;font-weight:700}
 #src{text-align:center;color:var(--sub);font-size:12px;margin:0}#src a{color:inherit}
 #bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(env(safe-area-inset-bottom) + 12px);background:linear-gradient(#1a222900,#1a2229 32%);pointer-events:none}
-#all{pointer-events:auto;display:block;width:100%;max-width:528px;margin:0 auto;text-align:center;background:var(--hot);color:#2a1508;font-weight:700;font-size:18px;border-radius:18px;padding:15px}#all:active{transform:scale(.98)}#all:disabled{background:var(--card);color:var(--gold)}
+#all{pointer-events:auto;display:block;width:100%;max-width:528px;margin:0 auto;text-align:center;background:var(--hot);color:#2a1508;font-weight:700;font-size:18px;border-radius:18px;padding:15px}#all:active{transform:scale(.98)}#all:disabled{background:var(--card);color:var(--gold)}#all.back{background:var(--card);color:var(--ink)}.tick:disabled i{border-style:dotted}
 #add{display:none;background:var(--card);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:15px}
 @media(prefers-reduced-motion:reduce){#gain.on{animation-name:show}@keyframes show{0%,80%{opacity:1}100%{opacity:0}}}
 </style></head><body>
-<div id="stage"><div id="lit"><b class="num" id="pct">0%</b><span>身体点亮</span></div><p id="wait">身体正在下载，约 2 MB，只有第一次要等<br>现在就可以先打卡</p><button id="turn">看背面</button><div id="gain" role="status"></div><div id="chip"></div></div>
+<div id="stage"><div id="lit"><b class="num" id="pct">0%</b><span>身体点亮</span></div><p id="wait">身体正在下载，约 2 MB，只有第一次要等<br>现在就可以先打卡</p><button id="turn">看背面</button><button id="calbtn">日历</button><div id="gain" role="status"></div><div id="chip"></div></div>
+<div id="calbar"><button id="prev" aria-label="上个月">‹</button><b id="mon"></b><button id="next" aria-label="下个月">›</button><button id="shut">收起</button></div><div id="wd" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
 <div id="week"></div>
 <main><div id="add">点浏览器的“分享”，选“添加到主屏幕”，以后从桌面图标打开。</div><h1 id="title"></h1><p id="sub"></p><div id="back2"></div><div id="list"></div><button id="sore"></button><p id="sync"></p><div id="keep"><button id="copy">复制备份</button><button id="paste">恢复备份</button><button id="cloud">云端备份</button></div><p id="src">立体模型来自 <a target="_blank" rel="noopener" href="https://www.z-anatomy.com/">Z-Anatomy</a>（<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a>），源自 BodyParts3D, © The Database Center for Life Science。做了减面和重新上色，改动后的模型同样按 CC BY-SA 4.0 提供。三维显示用 three.js（MIT）。</p></main>
 <dialog id="box"><p>把之前复制的备份粘贴到这里</p><textarea rows="5" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="备份内容"></textarea><div><button id="no">取消</button><button id="yes">恢复</button></div></dialog>
@@ -213,12 +217,15 @@ const PRESETS=[
 ];
 
 </script><script>/* 纯规则，不碰页面：手机页面和 test.mjs 共用 */
-const START='2027-01-01';
+const START='2027-01-01',BEGIN='2026-12-24'; // 正式开始的日子；准备周从 BEGIN 起，更早的不排
 const pad=n=>String(n).padStart(2,'0');
 const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const day=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,12)}; // 取中午，避开夏令时
 const bjDay=(t=Date.now())=>new Date(t+8*3600e3).toISOString().slice(0,10); // 固定按北京时间算今天，和手机时区无关
 const add=(k,n)=>{const d=day(k);d.setDate(d.getDate()+n);return key(d)};
+/* 日历用：某个月的格子（周一开头，前面补空）、往前往后翻月 */
+const month=m=>{const[y,n]=m.split('-').map(Number);return[...Array((day(m+'-01').getDay()+6)%7).fill(''),...Array.from({length:new Date(y,n,0).getDate()},(_,i)=>m+'-'+pad(i+1))]};
+const addMon=(m,n)=>{const[y,o]=m.split('-').map(Number);return key(new Date(y,o-1+n,1,12)).slice(0,7)};
 /* 肌肉图里没有的几项有氧，写法和 EX 一致 */
 const CARDIO=[
 {id:'run',n:'慢跑',p:['gastroc','soleus'],s:['vl','vm','rf','semit','semim','bf_l','gmax','gmed','tibant','diaphragm']},
@@ -274,7 +281,7 @@ async function push(c,api,get,set,ex){
 <script>
 'use strict';
 const $=s=>document.querySelector(s),X=Object.fromEntries([...EX,...CARDIO].map(e=>[e.id,e])),U=Object.fromEntries(UNITS.map(u=>[u.id,u]));
-let S={v:1,days:{}},C={t:'',sha:'',sent:'',bad:0},today=bjDay(),cur=today,open=null,B=null,turned=false,had=false;
+let S={v:1,days:{}},C={t:'',sha:'',sent:'',bad:0},today=bjDay(),cur=today,mon='',open=null,B=null,turned=false,had=false;
 try{const x=JSON.parse(localStorage.getItem('light-body-log'));if(x&&x.days){S=x;had=true}}catch(e){}
 try{const x=JSON.parse(localStorage.getItem('light-body-cloud'));if(x&&x.t)C=x}catch(e){}
 if(!had)C.sha=C.sent=C.tried=''; // 手机里的记录没了：先从云端取回来，不能拿空的盖过去
@@ -284,23 +291,34 @@ const TR=new Set();for(const k of KINDS)for(const i of plan(k).items){X[i.id].p.
 const save=()=>{try{localStorage.setItem('light-body-log',JSON.stringify(S));return true}catch(e){alert('手机没存上这次打卡，可能是空间满了。先点最下面的“复制备份”存到备忘录。');return false}};
 const rec=k=>S.days[k]||{e:[],s:0};
 function put(k,r){S.days[k]={e:r.e,s:r.s?1:0};save();$('#chip').style.display='none';draw();sync(2000)}
+/* 日历的一格；h 是上面的星期，整月视图里不写 */
+function cell(k,h){
+  const r=rec(k),P=plan(k,r.s),d=day(k),ok=done(S,k),out=k<BEGIN&&!ok,miss=k<today&&trainDay(k)&&!ok,t=P.t.slice(0,2);
+  return`<button data-k="${k}" class="${ok?'ok':''} ${P.rest?'rest':''} ${k===today?'now':''}" ${out?'disabled':''} aria-pressed="${k===cur}" aria-label="${d.getMonth()+1}月${d.getDate()}日${out?'':'，'+P.t+(ok?'，已打卡':miss?'，漏了':'')}">${h||''}<i class="num">${ok&&h?'✓':d.getDate()}</i><small class="${miss||P.rest?'':{力量:'str',慢跑:'run',游泳:'swi'}[t]||''}">${out?'':miss?'漏了':t+(ok&&!h?'✓':'')}</small></button>`}
 function draw(){
-  const r=rec(cur),P=plan(cur,r.s),x=xp(S,X),two=comeback(S,cur),has=r.e.length>0;
+  const r=rec(cur),P=plan(cur,r.s),x=xp(S,X),fut=cur>today,two=!fut&&comeback(S,cur),has=r.e.length>0;
   const pc=[...TR].reduce((a,u)=>a+1-Math.exp(-(x[u]||0)/300),0)/TR.size*100;$('#pct').textContent=(pc>=10?Math.round(pc):pc?Math.max(.1,pc).toFixed(1):0)+'%';
-  $('#week').innerHTML=[6,5,4,3,2,1,0].map(n=>{const k=add(today,-n),d=day(k);return`<button data-k="${k}" class="${done(S,k)?'ok':''} ${plan(k).rest?'rest':''}" aria-pressed="${k===cur}" aria-label="${d.getMonth()+1}月${d.getDate()}日${done(S,k)?'，已打卡':''}">${n?'周'+'日一二三四五六'[d.getDay()]:'今天'}<i class="num">${done(S,k)?'✓':d.getDate()}</i></button>`}).join('');
-  $('#title').textContent=(cur===today?'':'补打卡：')+P.t;$('#sub').textContent=has?(cur===today?'今天已经打卡了，多做的都是赚的':'这天已经打卡了'):P.rest||P.t==='养腰'?P.d:'做 1 组就算打卡'+(P.d?'。'+P.d:'');
+  document.body.classList.toggle('cal',!!mon);
+  $('#week').innerHTML=mon?month(mon).map(k=>k?cell(k):'<span></span>').join(''):[-3,-2,-1,0,1,2,3].map(n=>{const k=add(today,n);return cell(k,n?'周'+'日一二三四五六'[day(k).getDay()]:'今天')}).join('');
+  if(mon){const[y,m]=mon.split('-').map(Number);$('#mon').textContent=y+' 年 '+m+' 月';$('#prev').disabled=mon<=BEGIN.slice(0,7);$('#next').disabled=mon>=addMon(today.slice(0,7),12)}
+  $('#title').textContent=(cur===today?'':fut?day(cur).getMonth()+1+' 月 '+day(cur).getDate()+' 日：':'补打卡：')+P.t;$('#sub').textContent=fut?'还没到，先看看要做什么'+(P.d?'。'+P.d:''):has?(cur===today?'今天已经打卡了，多做的都是赚的':'这天已经打卡了'):P.rest||P.t==='养腰'?P.d:'做 1 组就算打卡'+(P.d?'。'+P.d:'');
   $('#back2').style.display=two?'block':'none';$('#back2').textContent=has?'双倍经验已经加上了':'欢迎回来，这次打卡经验双倍';
   const items=[...P.items,...r.e.filter(id=>X[id]&&!P.items.some(i=>i.id===id)).map(id=>({id,q:''}))];
-  $('#list').innerHTML=items.map(i=>{const on=r.e.includes(i.id),e=X[i.id];return`<div class="row ${on?'on':''}"><button class="tick" data-x="${i.id}" aria-pressed="${on}"><i>✓</i><span><b>${e.n}</b><small>${i.q}</small></span></button>${e.c?`<button class="how" data-h="${i.id}">${open===i.id?'收起':'怎么做'}</button>`:''}${open===i.id?`<p class="cue">${e.c}</p>`:''}</div>`}).join('');
-  const left=P.items.filter(i=>!r.e.includes(i.id)).length,A=$('#all');A.disabled=!left;A.textContent=left?(P.items.length===1?'做完了':has?'剩下的也做完了':'全部做完了'):cur===today?'今天全部完成':'全部完成';
-  $('#sore').textContent=r.s?'腰好了，换回原来的安排':'今天腰不舒服';$('#sore').style.display=cur<START?'none':'block';
+  $('#list').innerHTML=items.map(i=>{const on=r.e.includes(i.id),e=X[i.id];return`<div class="row ${on?'on':''}"><button class="tick" data-x="${i.id}" aria-pressed="${on}" ${fut?'disabled':''}><i>✓</i><span><b>${e.n}</b><small>${i.q}</small></span></button>${e.c?`<button class="how" data-h="${i.id}">${open===i.id?'收起':'怎么做'}</button>`:''}${open===i.id?`<p class="cue">${e.c}</p>`:''}</div>`}).join('');
+  const left=P.items.filter(i=>!r.e.includes(i.id)).length,A=$('#all');A.className=fut?'back':'';A.disabled=!fut&&!left;A.textContent=fut?'回到今天':left?(P.items.length===1?'做完了':has?'剩下的也做完了':'全部做完了'):cur===today?'今天全部完成':'全部完成';
+  $('#sore').textContent=r.s?'腰好了，换回原来的安排':'今天腰不舒服';$('#sore').style.display=cur<START||fut?'none':'block';
   if(B)B.paint(x,glow)}
-function gain(ids){const m=comeback(S,cur)?2:1,g={};ids.forEach(id=>{X[id].p.forEach(u=>g[u]=(g[u]||0)+10*m);X[id].s.forEach(u=>g[u]=(g[u]||0)+4*m)});const a=Object.keys(g).sort((p,q)=>g[q]-g[p]),G=$('#gain');
+function gain(ids){if(mon)return; // 日历开着时身体没显示
+  const m=comeback(S,cur)?2:1,g={};ids.forEach(id=>{X[id].p.forEach(u=>g[u]=(g[u]||0)+10*m);X[id].s.forEach(u=>g[u]=(g[u]||0)+4*m)});const a=Object.keys(g).sort((p,q)=>g[q]-g[p]),G=$('#gain');
   G.textContent=a.slice(0,2).map(u=>U[u].zh+' +'+g[u]).join('　')+(a.length>2?'　等 '+a.length+' 处':'');G.classList.remove('on');void G.offsetWidth;G.classList.add('on');$('#chip').style.display='none';if(B)B.pulse(a,a.filter(u=>g[u]>=10*m))}
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const r=rec(cur);
   if(b.dataset.x){const id=b.dataset.x,on=r.e.includes(id);put(cur,{...r,e:on?r.e.filter(i=>i!==id):[...r.e,id]});if(!on)gain([id])}
   else if(b.dataset.h){open=open===b.dataset.h?null:b.dataset.h;draw()}
   else if(b.dataset.k){cur=b.dataset.k;open=null;draw()}
+  else if(b.id==='calbtn'){mon=cur.slice(0,7);$('#gain').classList.remove('on');draw();scrollTo(0,0)}
+  else if(b.id==='shut'){mon='';cur=today;open=null;draw();scrollTo(0,0)}
+  else if(b.id==='prev'||b.id==='next'){mon=addMon(mon,b.id==='prev'?-1:1);draw()}
+  else if(b.id==='all'&&cur>today){cur=today;if(mon)mon=today.slice(0,7);open=null;draw()}
   else if(b.id==='all'){const n=plan(cur,r.s).items.map(i=>i.id).filter(i=>!r.e.includes(i));put(cur,{...r,e:[...r.e,...n]});gain(n)}
   else if(b.id==='sore'){put(cur,{...r,s:!r.s});scrollTo({top:0})}
   else if(b.id==='copy'){if(!Object.keys(S.days).some(k=>done(S,k)))return say('还没有打卡，先不用备份');navigator.clipboard.writeText(JSON.stringify(S)).then(()=>say('已复制，粘贴到备忘录里存着'),()=>say('没复制成功，再点一次'))}

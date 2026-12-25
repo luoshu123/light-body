@@ -1,5 +1,5 @@
 // 把页面整个存在手机里，断网也能打开
-const V='light-body-1ef2409c0c',BODY='body.js?abb7c3984b';
+const V='light-body-baf7c9cc7e',BODY='body.js?abb7c3984b';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(V),old=await caches.match(BODY); // 身体文件有 2 MB，没变就从旧缓存搬，不重新下载
   if(old)await c.put(BODY,old);else await c.add(BODY);
