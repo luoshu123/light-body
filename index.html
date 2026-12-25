@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>点亮身体</title><meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="点亮身体"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1a2229"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<style>
+:root{--bg:#1a2229;--card:#253039;--line:#36434d;--ink:#eef2f3;--sub:#a3b1ba;--hot:#ff9a45;--gold:#ffd27a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}body{margin:0;color:var(--ink);font:17px/1.45 -apple-system,"PingFang SC",system-ui,sans-serif;max-width:560px;margin:0 auto;padding-top:env(safe-area-inset-top);-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;text-align:left;cursor:pointer}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+body::before{content:"";position:fixed;z-index:9;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg)}
+.num{font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui;font-variant-numeric:tabular-nums}
+#stage{position:relative;height:min(47vh,460px);touch-action:pan-y;overflow:hidden}#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#lit{position:absolute;left:20px;top:14px;pointer-events:none}#lit b{display:block;font-size:46px;line-height:1;font-weight:700}#lit span{color:var(--sub);font-size:14px}
+#turn{position:absolute;right:16px;top:14px;background:#253039cc;border-radius:20px;padding:9px 16px;font-size:15px}
+#gain{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-weight:600;color:var(--gold);opacity:0;pointer-events:none;padding:0 20px;text-shadow:0 1px 6px #1a2229}
+#gain.on{animation:up 2.2s ease-out}@keyframes up{0%{opacity:0;transform:translateY(12px)}12%,70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
+#chip{position:absolute;left:16px;right:16px;bottom:10px;background:#253039f2;border-radius:14px;padding:10px 14px;display:none}#chip div{display:flex;justify-content:space-between;gap:12px}#chip small{color:var(--sub);font-size:14px}
+#chip i{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}#chip i u{display:block;height:100%;background:var(--hot)}
+#week{display:grid;grid-template-columns:repeat(7,1fr);padding:6px 12px 2px}#week button{display:grid;justify-items:center;gap:4px;font-size:13px;color:var(--sub);padding:5px 0}
+#week i{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:14px;color:var(--ink)}#week .rest i{border-style:dashed}#week .ok i{background:var(--hot);border-color:var(--hot);color:#2a1508;font-weight:700}
+#week [aria-pressed=true]{color:var(--ink);font-weight:600}#week [aria-pressed=true] i{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+main{padding:14px 16px calc(env(safe-area-inset-bottom) + 108px)}h1{font-size:25px;margin:0;font-weight:700}#sub{color:var(--sub);margin:1px 0 12px}
+#back2{display:none;background:var(--gold);color:#3a2503;border-radius:14px;padding:10px 14px;margin-bottom:12px;font-weight:600}
+.row{display:grid;grid-template-columns:1fr auto;background:var(--card);border-radius:16px;margin-bottom:8px;overflow:hidden}
+.tick{display:flex;align-items:center;gap:14px;padding:12px 4px 12px 14px;min-height:62px;min-width:0}.tick i{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid #5b6b76;display:grid;place-items:center;font-style:normal;color:transparent}
+.tick b{display:block;font-weight:600}.tick small{color:var(--sub);font-size:14px;display:block}.on .tick i{background:var(--hot);border-color:var(--hot);color:#2a1508;font-weight:700}.on .tick b{color:var(--hot)}
+.how{padding:0 16px;color:var(--sub);font-size:14px}.cue{grid-column:1/-1;margin:0;padding:0 16px 14px 58px;color:var(--ink);font-size:15px}
+#sore{display:block;margin:14px auto 0;color:var(--sub);padding:10px 16px;border:1px solid var(--line);border-radius:22px;font-size:15px}
+#sync{text-align:center;color:var(--sub);font-size:13px;margin:16px 0 0}#keep{display:flex;justify-content:center;gap:12px;margin:6px 0 18px}#keep button{color:var(--sub);font-size:14px;padding:10px 14px;text-decoration:underline;text-underline-offset:3px}#box{width:calc(100% - 40px);max-width:480px;border:0;border-radius:18px;padding:18px;background:var(--card);color:var(--ink)}#box::backdrop{background:#0009}#box p{margin:0 0 10px;font-weight:600}#box textarea{width:100%;font:16px/1.4 inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;resize:none;-webkit-user-select:text;user-select:text}#box div{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}#box button{padding:11px 20px;border-radius:14px}#yes{background:var(--hot);color:#2a1508;font-weight:700}
+#src{text-align:center;color:var(--sub);font-size:12px;margin:0}#src a{color:inherit}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(env(safe-area-inset-bottom) + 12px);background:linear-gradient(#1a222900,#1a2229 32%);pointer-events:none}
+#all{pointer-events:auto;display:block;width:100%;max-width:528px;margin:0 auto;text-align:center;background:var(--hot);color:#2a1508;font-weight:700;font-size:18px;border-radius:18px;padding:15px}#all:active{transform:scale(.98)}#all:disabled{background:var(--card);color:var(--gold)}
+#add{display:none;background:var(--card);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:15px}
+@media(prefers-reduced-motion:reduce){#gain.on{animation-name:show}@keyframes show{0%,80%{opacity:1}100%{opacity:0}}}
+</style></head><body>
+<div id="stage"><div id="lit"><b class="num" id="pct">0%</b><span>身体点亮</span></div><button id="turn">看背面</button><div id="gain" role="status"></div><div id="chip"></div></div>
+<div id="week"></div>
+<main><div id="add">点浏览器的“分享”，选“添加到主屏幕”，以后从桌面图标打开。</div><h1 id="title"></h1><p id="sub"></p><div id="back2"></div><div id="list"></div><button id="sore"></button><p id="sync"></p><div id="keep"><button id="copy">复制备份</button><button id="paste">恢复备份</button></div><p id="src">立体模型来自 <a target="_blank" rel="noopener" href="https://www.z-anatomy.com/">Z-Anatomy</a>（<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a>），源自 BodyParts3D, © The Database Center for Life Science。做了减面和重新上色，改动后的模型同样按 CC BY-SA 4.0 提供。三维显示用 three.js（MIT）。</p></main>
+<dialog id="box"><p>把之前复制的备份粘贴到这里</p><textarea rows="5" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="备份内容"></textarea><div><button id="no">取消</button><button id="yes">恢复</button></div></dialog>
+<div id="bar"><button id="all"></button></div>
+<script>// region 分区；layer 1 表层 2 中层 3 深层；v 看哪面 f 前 b 后 s 侧；one 只聚焦一侧；main 大块、值得专门练
+const REGIONS=[['neck','头颈'],['shoulder','肩'],['chest','胸'],['back','背'],['arm','上臂'],['forearm','前臂和手'],['core','腰腹'],['hip','臀和髋'],['thigh','大腿'],['leg','小腿和脚']];
+const UNITS=[
+{id:'scm',zh:'胸锁乳突肌',nick:'脖子前侧两条斜筋',r:'neck',l:1,v:'f',fn:'转头、低头、侧偏头。',note:'不用专门练。久坐看屏幕容易紧，放松和收下巴练习更有用。'},
+{id:'scalenes',zh:'斜角肌',nick:'脖子侧面深处',r:'neck',l:2,v:'s',fn:'侧偏头，用力吸气时把上面两根肋骨往上提。',note:'不用专门练。'},
+{id:'deepneck',zh:'颈深屈肌',nick:'颈椎正前方',r:'neck',l:3,v:'f',fn:'收下巴、把颈椎稳住。头往前伸的人这里通常偏弱。'},
+{id:'splenius',zh:'夹肌',nick:'后颈',r:'neck',l:2,v:'b',fn:'抬头、转头。',note:'不用专门练，做划船和收下巴时它会一起出力。'},
+{id:'suboccipital',zh:'枕下肌群',nick:'后脑勺下沿',r:'neck',l:3,v:'b',fn:'小幅度抬头、转头，控制头的位置。',note:'不用专门练。头前伸时这里会一直绷着，容易发紧。'},
+{id:'levscap',zh:'肩胛提肌',nick:'落枕常疼的那条',r:'neck',l:2,v:'b',fn:'把肩胛骨往上提。',note:'不用专门练，多数人是太紧而不是太弱。'},
+{id:'hyoid',zh:'舌骨肌群',nick:'喉咙前面',r:'neck',l:1,v:'f',fn:'吞咽、说话、张嘴。',note:'不用练。'},
+{id:'chew',zh:'咀嚼肌',nick:'腮帮子和太阳穴',r:'neck',l:1,v:'s',fn:'咬东西。',note:'不用练，练大了脸会显宽。'},
+{id:'face',zh:'表情肌',nick:'脸上各小块',r:'neck',l:1,v:'f',fn:'做表情、闭眼、抿嘴。',note:'不用练。'},
+
+{id:'delt_f',zh:'三角肌前束',nick:'前束',r:'shoulder',l:1,v:'f',one:1,main:1,fn:'把手臂往前抬。所有推的动作都会用到，一般不缺练。'},
+{id:'delt_m',zh:'三角肌中束',nick:'中束，肩宽靠它',r:'shoulder',l:1,v:'s',one:1,main:1,fn:'把手臂往侧面抬。肩膀看起来宽不宽，主要看这一束。'},
+{id:'delt_r',zh:'三角肌后束',nick:'后束',r:'shoulder',l:1,v:'b',one:1,main:1,fn:'把手臂往后拉、往后打开。练了肩膀从侧面看更圆，也有助于不含胸。'},
+{id:'supra',zh:'冈上肌',nick:'肩袖之一',r:'shoulder',l:2,v:'b',one:1,fn:'帮手臂从身侧抬起来，稳住肩关节。肩袖里最容易受伤的一块。',note:'侧平举时会带到，别用太重。'},
+{id:'infra',zh:'冈下肌',nick:'肩袖之一',r:'shoulder',l:2,v:'b',one:1,fn:'手臂向外转，稳住肩关节。'},
+{id:'tminor',zh:'小圆肌',nick:'肩袖之一',r:'shoulder',l:2,v:'b',one:1,fn:'帮冈下肌把手臂向外转。'},
+{id:'subscap',zh:'肩胛下肌',nick:'肩袖之一，贴在肩胛骨内面',r:'shoulder',l:3,v:'f',one:1,fn:'手臂向内转，稳住肩关节。'},
+
+{id:'pec_u',zh:'胸大肌上部',nick:'上胸',r:'chest',l:1,v:'f',main:1,fn:'把手臂往前上方推。上胸饱满，锁骨下面才不会空。'},
+{id:'pec_m',zh:'胸大肌中部',nick:'中胸',r:'chest',l:1,v:'f',main:1,fn:'把手臂往前推、往中间夹。胸肌最大的一片。'},
+{id:'pec_l',zh:'胸大肌下部',nick:'下胸',r:'chest',l:1,v:'f',main:1,fn:'把手臂往前下方推。胸肌下缘的线条来自这里。解剖上只有最外侧这一条，健身说的“下胸”还包括中部的下半截。'},
+{id:'pecmin',zh:'胸小肌',nick:'藏在胸大肌下面',r:'chest',l:2,v:'f',fn:'把肩胛骨往前下方拉。太紧会圆肩。',note:'不用专门练，练胸后拉伸一下就行。'},
+{id:'subclav',zh:'锁骨下肌',nick:'锁骨下面一小条',r:'chest',l:2,v:'f',fn:'稳住锁骨。',note:'不用练。'},
+{id:'serratus',zh:'前锯肌',nick:'肋骨侧面的“鲨鱼线”',r:'chest',l:1,v:'s',fn:'把肩胛骨贴在肋骨上、往前推。体脂低时会在肋侧露出锯齿。'},
+
+{id:'trap_u',zh:'斜方肌上部',nick:'上斜方',r:'back',l:1,v:'b',main:1,fn:'耸肩、抬手过头时帮肩胛骨往上转。'},
+{id:'trap_m',zh:'斜方肌中部',nick:'中斜方',r:'back',l:1,v:'b',main:1,fn:'把两边肩胛骨往中间夹。'},
+{id:'trap_l',zh:'斜方肌下部',nick:'下斜方',r:'back',l:1,v:'b',main:1,fn:'把肩胛骨往下拉。这里弱，肩膀容易往上耸。'},
+{id:'rhomb',zh:'菱形肌',nick:'两块肩胛骨之间',r:'back',l:2,v:'b',main:1,fn:'把肩胛骨往中间夹，藏在斜方肌下面。'},
+{id:'lat',zh:'背阔肌',nick:'倒三角靠它',r:'back',l:1,v:'b',main:1,fn:'把手臂从上往下拉、从前往后拉。背宽了，腰就显得细。'},
+{id:'tmajor',zh:'大圆肌',nick:'腋下后侧',r:'back',l:2,v:'b',one:1,fn:'帮背阔肌往下、往后拉手臂。'},
+{id:'erector',zh:'竖脊肌',nick:'脊柱两侧长条',r:'back',l:2,v:'b',main:1,fn:'挺直腰背，弯腰时撑住身体。'},
+{id:'multif',zh:'多裂肌等深层肌',nick:'紧贴脊柱',r:'back',l:3,v:'b',fn:'一节一节稳住脊柱，和腰疼关系比较大。'},
+{id:'serpost',zh:'后锯肌',nick:'背部薄薄一层',r:'back',l:2,v:'b',fn:'可能辅助呼吸，作用不大。',note:'不用练。'},
+
+{id:'bi_l',zh:'肱二头肌长头',nick:'二头外侧',r:'arm',l:1,v:'f',one:1,main:1,fn:'弯手肘、把手心翻向上。'},
+{id:'bi_s',zh:'肱二头肌短头',nick:'二头内侧',r:'arm',l:1,v:'f',one:1,main:1,fn:'弯手肘、把手心翻向上。'},
+{id:'brachialis',zh:'肱肌',nick:'二头下面那层',r:'arm',l:2,v:'f',one:1,fn:'弯手肘的主力。练大了会把二头往上顶，手臂更粗。'},
+{id:'coraco',zh:'喙肱肌',nick:'大臂内侧靠腋下',r:'arm',l:2,v:'f',one:1,fn:'帮手臂往前抬、往里夹。',note:'不用专门练，练胸时会带到。'},
+{id:'tri_long',zh:'肱三头肌长头',nick:'大臂后内侧',r:'arm',l:1,v:'b',one:1,main:1,fn:'伸直手肘，也帮手臂往后拉。三头里最大的一头，手举过头练得最充分。'},
+{id:'tri_lat',zh:'肱三头肌外侧头',nick:'大臂后外侧',r:'arm',l:1,v:'b',one:1,main:1,fn:'伸直手肘。手臂外侧的马蹄形靠它。'},
+{id:'tri_med',zh:'肱三头肌内侧头',nick:'藏在长头下面',r:'arm',l:2,v:'b',one:1,fn:'伸直手肘。图里把旁边很小的肘肌也算进来了。'},
+
+{id:'brachiorad',zh:'肱桡肌',nick:'前臂最鼓的那条',r:'forearm',l:1,v:'f',one:1,fn:'大拇指朝上时弯手肘。'},
+{id:'wflex',zh:'屈腕肌群',nick:'前臂内侧',r:'forearm',l:1,v:'f',one:1,fn:'把手腕往手心方向弯。'},
+{id:'fflex',zh:'屈指肌群',nick:'握力',r:'forearm',l:2,v:'f',one:1,fn:'握拳、抓东西。拉类动作抓不住，多半是它先累。'},
+{id:'wext',zh:'伸腕肌群',nick:'前臂外侧',r:'forearm',l:1,v:'b',one:1,fn:'把手腕往手背方向抬。长期用鼠标容易劳损。'},
+{id:'fext',zh:'伸指肌群',nick:'前臂背面',r:'forearm',l:1,v:'b',one:1,fn:'张开手指、抬大拇指。'},
+{id:'pronsup',zh:'旋前肌和旋后肌',nick:'翻手腕的',r:'forearm',l:3,v:'f',one:1,fn:'把手心翻上翻下。'},
+{id:'hand',zh:'手部小肌群',nick:'手掌',r:'forearm',l:1,v:'f',one:1,fn:'手指的精细动作。',note:'不用专门练，抓握类动作会带到。'},
+
+{id:'abs',zh:'腹直肌',nick:'腹肌那几块',r:'core',l:1,v:'f',main:1,fn:'把胸口和骨盆拉近，也防止腰往下塌。看不看得到主要由体脂决定。'},
+{id:'obl_e',zh:'腹外斜肌',nick:'侧腹表层',r:'core',l:1,v:'s',main:1,fn:'转身、侧弯，也负责抵抗转动。'},
+{id:'obl_i',zh:'腹内斜肌',nick:'侧腹里层',r:'core',l:2,v:'s',fn:'和腹外斜肌配合转身、侧弯。'},
+{id:'tva',zh:'腹横肌',nick:'天然腰带',r:'core',l:3,v:'f',fn:'横着裹住肚子，收紧后稳住腰。'},
+{id:'ql',zh:'腰方肌',nick:'后腰深处',r:'core',l:3,v:'b',fn:'侧弯、提骨盆，单手提重物时稳住腰。'},
+{id:'intercost',zh:'肋间肌',nick:'肋骨之间',r:'core',l:3,v:'f',fn:'呼吸时带动肋骨。',note:'不用专门练，跑步、游泳喘起来就练到了。'},
+{id:'diaphragm',zh:'膈肌',nick:'横膈膜',r:'core',l:3,v:'f',fn:'吸气的主力。'},
+{id:'pelvic',zh:'盆底肌',nick:'骨盆底部',r:'core',l:3,v:'f',fn:'托住盆腔里的器官，控制大小便。'},
+
+{id:'gmax',zh:'臀大肌',nick:'屁股最大那块',r:'hip',l:1,v:'b',main:1,fn:'把大腿往后伸，站起、爬楼、跑步都靠它。'},
+{id:'gmed',zh:'臀中肌',nick:'屁股外上方',r:'hip',l:2,v:'s',main:1,fn:'把腿往外抬，单脚站时让骨盆不歪。'},
+{id:'gmin',zh:'臀小肌',nick:'臀中肌下面',r:'hip',l:3,v:'s',fn:'帮臀中肌稳住骨盆。'},
+{id:'tfl',zh:'阔筋膜张肌',nick:'胯骨外前侧',r:'hip',l:1,v:'s',fn:'帮忙抬腿、外展，连着大腿外侧的髂胫束。',note:'不用专门练，多数人偏紧。'},
+{id:'iliopsoas',zh:'髂腰肌',nick:'抬腿的主力',r:'hip',l:3,v:'f',fn:'把大腿往上抬。久坐容易僵。'},
+{id:'hiprot',zh:'髋深层外旋肌',nick:'梨状肌等六块',r:'hip',l:3,v:'b',fn:'把大腿往外转，稳住髋关节。'},
+
+{id:'rf',zh:'股直肌',nick:'大腿正前方，股四头之一',r:'thigh',l:1,v:'f',one:1,main:1,fn:'伸直膝盖，也帮忙抬腿。'},
+{id:'vl',zh:'股外侧肌',nick:'大腿外侧，股四头之一',r:'thigh',l:1,v:'s',one:1,main:1,fn:'伸直膝盖。股四头里最大的一块。'},
+{id:'vm',zh:'股内侧肌',nick:'膝盖内上方水滴，股四头之一',r:'thigh',l:1,v:'f',one:1,main:1,fn:'伸直膝盖，稳住膝盖骨。'},
+{id:'vi',zh:'股中间肌',nick:'藏在股直肌下面，股四头之一',r:'thigh',l:2,v:'f',one:1,fn:'伸直膝盖。'},
+{id:'sartorius',zh:'缝匠肌',nick:'斜跨大腿的长条',r:'thigh',l:1,v:'f',one:1,fn:'盘腿那个动作：抬腿、外转、弯膝。',note:'不用专门练，抬腿动作会带到。'},
+{id:'adductors',zh:'内收肌群',nick:'大腿内侧',r:'thigh',l:1,v:'f',main:1,fn:'把腿往中间夹。深蹲蹲得深时出力很多。'},
+{id:'bf_l',zh:'股二头肌长头',nick:'大腿后外侧',r:'thigh',l:1,v:'b',one:1,main:1,fn:'弯膝盖，也帮大腿往后伸。'},
+{id:'bf_s',zh:'股二头肌短头',nick:'长头下面',r:'thigh',l:2,v:'b',one:1,fn:'只管弯膝盖，所以硬拉练不到，要靠腿弯举。'},
+{id:'semit',zh:'半腱肌',nick:'大腿后内侧表层',r:'thigh',l:1,v:'b',one:1,main:1,fn:'弯膝盖，也帮大腿往后伸。'},
+{id:'semim',zh:'半膜肌',nick:'大腿后内侧里层',r:'thigh',l:2,v:'b',one:1,main:1,fn:'弯膝盖，也帮大腿往后伸。'},
+
+{id:'gastroc',zh:'腓肠肌',nick:'小腿肚',r:'leg',l:1,v:'b',one:1,main:1,fn:'踮脚。膝盖伸直时出力最多。'},
+{id:'soleus',zh:'比目鱼肌',nick:'小腿肚下面一层',r:'leg',l:2,v:'b',one:1,main:1,fn:'踮脚。膝盖弯着时主要靠它，走路和慢跑一直在用。'},
+{id:'poplit',zh:'腘肌和跖肌',nick:'膝盖后面',r:'leg',l:3,v:'b',one:1,fn:'腘肌负责膝盖从伸直到弯的“解锁”，跖肌只是旁边一条细长的小帮手。',note:'不用专门练。'},
+{id:'tibant',zh:'胫骨前肌',nick:'小腿正前方',r:'leg',l:1,v:'f',one:1,main:1,fn:'勾脚尖。刚开始跑步，这里容易酸。'},
+{id:'toeext',zh:'伸趾肌群',nick:'小腿前外侧',r:'leg',l:1,v:'f',one:1,fn:'抬脚趾，帮忙勾脚。'},
+{id:'fibular',zh:'腓骨长短肌',nick:'小腿外侧',r:'leg',l:1,v:'s',one:1,fn:'脚掌往外翻，防崴脚。'},
+{id:'tibpost',zh:'胫骨后肌',nick:'小腿最深处',r:'leg',l:3,v:'b',one:1,fn:'撑住足弓。'},
+{id:'toeflex',zh:'屈趾肌群',nick:'小腿后面深处',r:'leg',l:3,v:'b',one:1,fn:'脚趾抓地。'},
+{id:'foot',zh:'足部小肌群',nick:'脚底和脚背的小肌肉',r:'leg',l:1,v:'f',one:1,fn:'撑住足弓，走路时稳住脚。'},
+];
+const TRI=['tri_lat','tri_med','tri_long'],QUAD=['vl','vm','vi'],HAM=['semit','semim','bf_l'],BI=['bi_l','bi_s','brachialis'];
+// eq: bw 自重 home 家里的重物 band 弹力带 db 3kg 哑铃 bar 单杠 gym 健身房；p 主练 s 辅助；plan 在 2027 计划里；w 腰完全好了再做
+const EX=[
+{id:'pushup',n:'俯卧撑',g:'chest',eq:['bw'],plan:1,p:['pec_m'],s:['pec_u','pec_l','delt_f',...TRI,'serratus','abs'],c:'身体一条直线，手肘和身体约 45 度，胸口快碰地再推起。做不到 8 个就手扶床沿。'},
+{id:'decpush',n:'脚垫高俯卧撑',g:'chest',eq:['bw'],p:['pec_u','delt_f'],s:['pec_m',...TRI,'serratus','abs'],c:'脚放在椅子或床上，手在地面。肚子收紧别塌腰。普通俯卧撑能做 15 个以上再换这个。'},
+{id:'bench',n:'平板卧推',g:'chest',eq:['gym'],p:['pec_m'],s:['pec_u','pec_l','delt_f',...TRI],c:'肩胛骨夹紧贴在凳上，放到胸口再推。自己练时要有保护杠。'},
+{id:'incbench',n:'上斜哑铃卧推',g:'chest',eq:['gym'],p:['pec_u'],s:['delt_f','pec_m',...TRI],c:'凳子调 30 度左右。调太陡就变成练肩了。'},
+{id:'fly',n:'绳索夹胸 / 蝴蝶机',g:'chest',eq:['gym'],p:['pec_m'],s:['pec_u','pec_l','delt_f','coraco'],c:'手肘微弯，角度固定，用胸把手臂往中间夹。'},
+{id:'dip',n:'双杠臂屈伸',g:'chest',eq:['gym'],p:['pec_l','pec_m',...TRI],s:['delt_f'],c:'身体前倾偏胸，身体直立偏三头。肩膀前侧疼就别做。'},
+{id:'scappush',n:'肩胛俯卧撑',g:'chest',eq:['bw'],p:['serratus'],s:['pecmin','abs'],c:'俯卧撑姿势，手肘不弯，只让肩胛骨夹拢再推开。'},
+
+{id:'bandpull',n:'弹力带头上拉开下拉',g:'back',eq:['band'],p:['trap_m','trap_l','rhomb','delt_r'],s:['lat','tmajor','infra','tminor'],c:'双手举过头把带子拉开，再往两侧下方拉到胸口高度。带子没固定，背阔肌只在手高过肩那段出点力；想主攻背阔肌，做“弹力带高位下拉”。'},
+{id:'bandrow',n:'弹力带坐姿划船',g:'back',eq:['band'],plan:1,w:1,p:['trap_m','rhomb','lat'],s:['delt_r','trap_l','tmajor',...BI,'erector'],c:'坐直，先夹肩胛骨再拉手肘，身体别往后晃。'},
+{id:'dbrow',n:'单臂划船（背包装书也行）',g:'back',eq:['home','gym'],w:1,p:['lat','trap_m','rhomb'],s:['delt_r','tmajor',...BI,'erector'],c:'一只手撑椅子，背放平，手肘贴着身体往后拉。手撑住可以减轻腰的负担。'},
+{id:'invrow',n:'桌下反向划船',g:'back',eq:['bw'],p:['trap_m','rhomb','lat'],s:['delt_r','tmajor',...BI,'gmax'],c:'先确认桌子够重、不会翻。身体绷直，胸口往桌沿拉。'},
+{id:'pullup',n:'引体向上',g:'back',eq:['bar','gym'],p:['lat'],s:['tmajor','trap_l','trap_m','rhomb',...BI,'brachiorad','delt_r','fflex'],c:'先沉肩再拉，下巴过杠。拉不起来就先做慢放：站椅子上去，慢慢放 5 秒。'},
+{id:'pulldown',n:'高位下拉',g:'back',eq:['gym'],p:['lat'],s:['tmajor','trap_l','trap_m','rhomb',...BI,'delt_r','fflex'],c:'拉到锁骨附近，身体微微后仰就行，别靠甩。'},
+{id:'bandpd',n:'弹力带高位下拉（带子固定在高处）',g:'back',eq:['band'],plan:1,p:['lat'],s:['tmajor','trap_l','trap_m','rhomb',...BI,'delt_r'],c:'带子固定在单杠或关紧的门顶，跪着拉到锁骨。用门的话，人站在拉不开门的那一侧，先用力拽几下确认不会脱。'},
+{id:'straight',n:'直臂下压',g:'back',eq:['band','gym'],p:['lat'],s:['tmajor','tri_long','abs'],c:'带子固定在高处，手臂基本伸直，从头前压到大腿。找背阔肌发力感很好用。'},
+{id:'bbrow',n:'俯身杠铃划船',g:'back',eq:['gym'],w:1,p:['lat','trap_m','rhomb'],s:['delt_r','tmajor','trap_l',...BI,'erector','fflex'],c:'背全程放平。腰受力大，新手可以先用胸口有支撑的划船机。'},
+{id:'yraise',n:'俯卧 Y 字举',g:'back',eq:['bw'],p:['trap_l'],s:['trap_m','delt_r','delt_m'],c:'趴着，手臂摆成 Y，大拇指朝上，用后背把手抬离地面。胸口和肚子贴住地，别挺腰。'},
+{id:'shrug',n:'哑铃耸肩',g:'back',eq:['gym'],p:['trap_u'],s:['levscap','fflex'],c:'直上直下，不要转圈。想要“宽肩窄腰”的话不用优先练。'},
+{id:'backext',n:'山羊挺身',g:'back',eq:['gym'],w:1,p:['erector'],s:['gmax',...HAM,'multif'],c:'身体抬到一条直线就停，不要往后仰过头。'},
+
+{id:'lateral',n:'3 kg 侧平举',g:'shoulder',eq:['db'],plan:1,p:['delt_m'],s:['supra','delt_f','trap_u'],c:'手肘微弯，抬到和肩差不多高，慢慢放。别耸肩。'},
+{id:'pullapart',n:'弹力带拉开',g:'shoulder',eq:['band'],plan:1,p:['delt_r','trap_m','rhomb'],s:['infra','tminor'],c:'手臂伸直放在胸前，往两边拉开，肩膀往下沉。'},
+{id:'facepull',n:'面拉',g:'shoulder',eq:['band','gym'],p:['delt_r','trap_m'],s:['infra','tminor','rhomb','trap_l'],c:'带子固定在脸的高度，往脸两侧拉，手肘抬高，最后手往后转。'},
+{id:'revfly',n:'趴床沿反向飞鸟',g:'shoulder',eq:['db'],p:['delt_r'],s:['trap_m','rhomb','infra','tminor'],c:'胸口趴在床沿或凳子上，手臂往两侧打开。站着俯身做也行，但腰要撑着，腰好了再说。'},
+{id:'press',n:'哑铃推举',g:'shoulder',eq:['gym'],w:1,p:['delt_f','delt_m'],s:['pec_u',...TRI,'trap_u','serratus','supra'],c:'坐着有靠背更稳，从耳朵旁边推过头顶，别挺腰。'},
+{id:'pike',n:'派克俯卧撑',g:'shoulder',eq:['bw'],p:['delt_f'],s:['delt_m','pec_u',...TRI,'trap_u','serratus'],c:'屁股抬高成倒 V，头顶往两手前方的地面落。'},
+{id:'extrot',n:'弹力带外旋',g:'shoulder',eq:['band'],p:['infra','tminor'],s:['delt_r'],c:'手肘夹住毛巾贴在腰侧，前臂往外转。用轻带子慢做。'},
+{id:'introt',n:'弹力带内旋',g:'shoulder',eq:['band'],p:['subscap'],s:['pec_m','lat','tmajor','delt_f'],c:'手肘贴腰，前臂往肚子方向转。用轻带子慢做。'},
+
+{id:'curl',n:'3 kg 弯举',g:'arm',eq:['db'],plan:1,p:['bi_l','bi_s'],s:['brachialis','brachiorad'],c:'大臂不动，手心朝上弯起来，放下数 3 秒。3 kg 偏轻，可以踩弹力带加阻力。'},
+{id:'hammer',n:'锤式弯举',g:'arm',eq:['db','gym'],p:['brachialis','brachiorad'],s:['bi_l','bi_s'],c:'大拇指朝上弯起来，其他和弯举一样。'},
+{id:'ohext',n:'单臂颈后臂屈伸',g:'arm',eq:['db'],plan:1,p:['tri_long'],s:['tri_lat','tri_med'],c:'手举过头，只弯手肘往脑后放，大臂别晃。'},
+{id:'closepush',n:'窄距俯卧撑',g:'arm',eq:['bw'],p:[...TRI],s:['pec_m','pec_u','delt_f','abs'],c:'两手和肩同宽或略窄，手肘贴着身体。手腕不舒服就放宽一点。'},
+{id:'pushdown',n:'绳索 / 弹力带下压',g:'arm',eq:['band','gym'],p:['tri_lat','tri_med'],s:['tri_long'],c:'大臂夹紧身体，把手往下压到手臂伸直。'},
+{id:'wristcurl',n:'腕弯举',g:'forearm',eq:['db'],p:['wflex','fflex'],s:[],c:'前臂放大腿上，手心朝上，只动手腕。'},
+{id:'revwrist',n:'反向腕弯举',g:'forearm',eq:['db'],p:['wext'],s:['fext'],c:'手心朝下，只动手腕。鼠标手的人可以轻重量多做。'},
+{id:'turn',n:'哑铃翻腕',g:'forearm',eq:['db'],p:['pronsup'],s:['bi_l','bi_s'],c:'握住哑铃的一头，前臂放稳，慢慢把手心翻上、翻下。'},
+{id:'hang',n:'单杠悬垂',g:'forearm',eq:['bar','gym'],p:['fflex'],s:['wflex','hand'],c:'挂在单杠上，肩膀微微下沉别全松掉，挂到快抓不住。肩膀疼就别做。'},
+{id:'farmer',n:'两手提重物走',g:'forearm',eq:['home','gym'],w:1,p:['fflex'],s:['trap_u','wflex','hand','obl_e','obl_i','ql','erector'],c:'两手各提一桶水或一袋书，站直走 30～40 秒，肩膀别耸、身体别晃。'},
+
+{id:'bss',n:'保加利亚分腿蹲',g:'thigh',eq:['bw','db'],plan:1,w:1,p:[...QUAD,'gmax'],s:['rf','adductors','gmed','soleus'],c:'后脚搭椅子，重心在前脚，竖直往下蹲。身体前倾一点更练屁股。'},
+{id:'squat',n:'深蹲',g:'thigh',eq:['bw','gym'],w:1,p:[...QUAD,'gmax'],s:['adductors','rf','erector','soleus'],c:'脚与肩同宽，膝盖朝脚尖方向，蹲到大腿和地面平行左右。'},
+{id:'legext',n:'坐姿腿屈伸',g:'thigh',eq:['gym'],p:['rf',...QUAD],s:[],c:'顶端停 1 秒，慢放。你有膝超伸，顶端别用力锁死。'},
+{id:'towelcurl',n:'毛巾腿弯举',g:'thigh',eq:['bw'],plan:1,p:[...HAM,'bf_s'],s:['gmax','gastroc'],c:'仰躺，脚跟踩毛巾，屁股抬起，脚跟往屁股滑再慢慢推出去。肚子收紧，别靠挺腰顶屁股。地要滑。'},
+{id:'legcurl',n:'器械腿弯举',g:'thigh',eq:['gym'],p:[...HAM,'bf_s'],s:['gastroc'],c:'有坐姿的就优先选坐姿，大腿后侧拉得更长。'},
+{id:'rdl',n:'罗马尼亚硬拉',g:'thigh',eq:['gym'],w:1,p:[...HAM,'gmax'],s:['erector','adductors','fflex'],c:'膝盖微弯，屁股往后推，背始终平，感觉大腿后侧被拉长。'},
+{id:'deadlift',n:'传统硬拉',g:'thigh',eq:['gym'],w:1,p:['gmax',...HAM,'erector'],s:[...QUAD,'adductors','trap_u','trap_m','lat','fflex'],c:'靠屁股和大腿后侧发力，腰背只负责绷直稳住，不是用腰把重量拉起来。先学会罗马尼亚硬拉，最好有人看着动作。'},
+{id:'adduct',n:'侧卧抬下腿',g:'thigh',eq:['bw'],p:['adductors'],s:[],c:'侧躺，上面的腿跨到前面，把下面那条腿往上抬。'},
+
+{id:'bridge',n:'单腿臀桥',g:'hip',eq:['bw'],plan:1,p:['gmax'],s:[...HAM,'gmed','erector'],c:'一只脚踩地，把屁股顶到身体成一条直线，顶端夹紧 1 秒，别靠挺腰。'},
+{id:'thrust',n:'杠铃臀推',g:'hip',eq:['gym'],w:1,p:['gmax'],s:[...HAM,'adductors',...QUAD],c:'上背靠凳子，下巴微收，顶到大腿和身体平。'},
+{id:'sidewalk',n:'弹力带侧走',g:'hip',eq:['band'],p:['gmed','gmin'],s:['tfl','gmax','hiprot'],c:'带子套在膝盖上方，微蹲，小步往侧面走，膝盖别往里扣。'},
+{id:'clam',n:'蚌式开合',g:'hip',eq:['bw','band'],p:['gmed','hiprot'],s:['gmax','gmin'],c:'侧躺屈膝，脚跟并拢，上面的膝盖往上打开，骨盆别跟着翻。'},
+{id:'kneeup',n:'站姿抬膝（可套弹力带）',g:'hip',eq:['bw','band'],p:['iliopsoas'],s:['rf','tfl','sartorius'],c:'站直扶墙，膝盖抬到高过胯，停 2 秒。'},
+
+{id:'calf',n:'站姿提踵',g:'leg',eq:['bw'],p:['gastroc','soleus'],s:['tibpost','fibular','toeflex'],c:'前脚掌踩台阶边，脚跟放到最低再踮到最高。单脚做更难。'},
+{id:'seatcalf',n:'坐姿提踵',g:'leg',eq:['home','gym'],p:['soleus'],s:['gastroc','toeflex'],c:'坐着膝盖弯 90 度，膝盖上压重物，慢慢踮脚。'},
+{id:'toeraise',n:'靠墙勾脚尖',g:'leg',eq:['bw'],p:['tibant'],s:['toeext'],c:'背靠墙，脚往前站一步，反复把脚尖抬起来。跑步前练可以减少小腿前侧酸。'},
+{id:'shortfoot',n:'抓毛巾 / 缩足弓',g:'leg',eq:['bw'],p:['foot'],s:['toeflex','tibpost'],c:'光脚用脚趾抓毛巾，或者脚趾不弯、把足弓往上拱，停 5 秒。'},
+
+{id:'deadbug',n:'死虫',g:'core',eq:['bw'],plan:1,p:['tva','abs'],s:['obl_e','obl_i','iliopsoas'],c:'仰躺，腰一直贴地，对侧手脚慢慢伸出去。腰一离地就停。'},
+{id:'birddog',n:'鸟狗',g:'core',eq:['bw'],plan:1,p:['multif','erector'],s:['gmax','tva','obl_e','obl_i'],c:'四点跪地，对侧手脚伸直，身体不要歪，停 5 秒。'},
+{id:'plank',n:'平板支撑',g:'core',eq:['bw'],plan:1,p:['abs','tva'],s:['obl_e','obl_i','serratus','gmax','rf'],c:'夹屁股、收肚子，腰不要塌，下巴微收。'},
+{id:'sideplank',n:'侧桥',g:'core',eq:['bw'],plan:1,p:['obl_e','obl_i','ql'],s:['gmed','tva','abs'],c:'手肘在肩膀正下方，身体成一条直线。太难就膝盖着地。'},
+{id:'crunch',n:'卷腹',g:'core',eq:['bw'],plan:1,w:1,p:['abs'],s:['obl_e','obl_i'],c:'只把肩膀抬离地面，不用坐起来，手别拽脖子。计划里 2 月起做。'},
+{id:'revcrunch',n:'反向卷腹',g:'core',eq:['bw'],plan:1,w:1,p:['abs'],s:['obl_e','obl_i','iliopsoas'],c:'把屁股卷离地面，慢慢放，别甩腿。计划里 2 月起做。'},
+{id:'hangleg',n:'悬垂举腿',g:'core',eq:['bar','gym'],w:1,p:['abs','iliopsoas'],s:['obl_e','obl_i','rf','tfl','fflex'],c:'举到最后把骨盆往上卷，才会真正练到腹肌。'},
+{id:'pallof',n:'弹力带抗旋转推',g:'core',eq:['band'],p:['obl_e','obl_i'],s:['tva','abs'],c:'带子固定在身体侧面，双手从胸前推出去，身体不让它拉歪。'},
+{id:'breath',n:'腹式呼吸',g:'core',eq:['bw'],p:['diaphragm'],s:['tva','pelvic'],c:'吸气肚子鼓、呼气肚子收，肩膀不动。腰疼期间也能做。'},
+{id:'kegel',n:'凯格尔收缩',g:'core',eq:['bw'],p:['pelvic'],s:[],c:'像憋尿一样收紧 5 秒再放松，不要憋气。'},
+{id:'chintuck',n:'收下巴',g:'neck',eq:['bw'],p:['deepneck'],s:[],c:'头水平往后缩，挤出双下巴，停 5 秒，做 10 次。适合你的颈前倾。'},
+];
+const EQ={bw:'自重',home:'家里的重物',band:'弹力带',db:'3 kg 哑铃',bar:'单杠',gym:'健身房'};
+const PRESETS=[
+{id:'focus',n:'宽肩窄腰的重点',d:'照你发的那张图，优先练这四块：肩中束让肩变宽，背阔肌让背变宽，上胸撑起锁骨下面，腹直肌等体脂下来就能看到。',p:['delt_m','lat','pec_u','abs'],s:[]},
+{id:'plan',n:'你的 2027 计划练到哪',d:'把计划里的动作加在一起看。红色是有动作主练的，黄色只是顺带练到。'},
+];
+
+</script><script>/* 纯规则，不碰页面：手机页面和 test.mjs 共用 */
+const START='2027-01-01';
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const day=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,12)}; // 取中午，避开夏令时
+const bjDay=(t=Date.now())=>new Date(t+8*3600e3).toISOString().slice(0,10); // 固定按北京时间算今天，和手机时区无关
+const add=(k,n)=>{const d=day(k);d.setDate(d.getDate()+n);return key(d)};
+/* 肌肉图里没有的几项有氧，写法和 EX 一致 */
+const CARDIO=[
+{id:'run',n:'慢跑',p:['gastroc','soleus'],s:['vl','vm','rf','semit','semim','bf_l','gmax','gmed','tibant','diaphragm']},
+{id:'swim',n:'游泳',p:['lat','tmajor','pec_m'],s:['delt_f','delt_m','delt_r','tri_long','tri_lat','abs','obl_e','gmax','rf']},
+{id:'walk',n:'走路 30 分钟',p:['soleus'],s:['gastroc','gmed','gmax','tibant']},
+];
+/* 排期：一三五力量，二慢跑，六游泳，四、日休息 */
+function plan(k,sore){
+  const w=day(k).getDay(),L=(id,q)=>({id,q});
+  if(k<START)return{t:'准备周',d:'先把腰养好，能走就走',items:[L('walk','分几次走也行'),L('breath','躺着做 5 分钟')]};
+  if(sore)return{t:'养腰',d:'今天只走路，一样算打卡',items:[L('walk','慢慢走，疼就停'),L('breath','躺着做 5 分钟')]};
+  if(w===2)return{t:'慢跑',d:'跑不动就快走',items:[L('run','慢跑，或快走 30～40 分钟')]};
+  if(w===6)return{t:'游泳',d:'',items:[L('swim','1 小时左右')]};
+  if(w===4)return{t:'休息',d:'不用打卡，走走路也会亮一点',rest:1,items:[L('walk','想走就走')]};
+  if(w===0)return{t:'休息和复盘',d:'量腰围，算这周体重平均数',rest:1,items:[L('walk','想走就走')]};
+  const n=k<'2027-01-15'?2:3; // 前两周每个动作 2 组
+  const items=[L('bss',n+' 组，每条腿 8～12 个'),L('pushup',n+' 组，8～15 个'),L('bandpull',n+' 组，10～15 个'),L('bandrow',n+' 组，12～20 个'),L('bridge',(n===2?'2':'2～3')+' 组，8～15 个'),L('lateral',n+' 组，12～15 个'),L('pullapart','2 组，15～20 个'),L('curl','2 组，12～20 个，有时间再做'),L('ohext','2 组，12～20 个，有时间再做')];
+  if(k<'2027-02-01')items.push(L('deadbug','2 组，每边 8～12 个'),L('birddog','2 组，每边 8 个'),L('plank','2 组，20～40 秒'),L('sideplank','2 组，每边 20～30 秒'));
+  else items.push(L('crunch','3 组，12～20 个'),L('revcrunch','3 组，10～15 个'),L('sideplank','2 组，每边 20～30 秒'));
+  return{t:'力量和腹肌',d:'每组留 2～3 个的余力',items};
+}
+const KINDS=['2026-12-28','2027-01-04','2027-01-05','2027-01-09','2027-02-01']; // 每种安排各取一天，合起来就是会练到的全部肌肉
+const trainDay=k=>k>=START&&!plan(k).rest;
+const done=(S,k)=>!!(S.days[k]&&S.days[k].e.length);
+/* 回来双倍：以前打过卡，最近一个训练日漏了。只看训练日，休息日走路不会把双倍用掉 */
+function comeback(S,k){
+  if(!trainDay(k))return false;
+  let p=add(k,-1),i=0;while(!trainDay(p)){p=add(p,-1);if(++i>7||p<START)return false}
+  if(!Object.keys(S.days).some(x=>x<p&&done(S,x)))return false;
+  return !done(S,p);
+}
+/* 经验每次都从打卡记录重新算，撤销和补卡不会算错 */
+function xp(S,ex){const o={};for(const k of Object.keys(S.days)){const m=done(S,k)?(comeback(S,k)?2:1):0;if(m)for(const id of S.days[k].e){const e=ex[id];if(!e)continue;e.p.forEach(u=>o[u]=(o[u]||0)+10*m);e.s.forEach(u=>o[u]=(o[u]||0)+4*m)}}return o}
+const glow=x=>x>0?.16+.84*(1-Math.exp(-x/300)):0;
+const level=x=>x>0?Math.min(10,1+Math.floor(10*(1-Math.exp(-x/300)))):0;
+/* 恢复备份：先挑出看得懂的，再把手机里没有的加回来，手机里的一条不少 */
+function clean(o,ex){const d={},a=o&&typeof o==='object'&&o.days;if(!a||typeof a!=='object')return null;for(const k in a){const r=a[k];if(/^20\d\d-\d\d-\d\d$/.test(k)&&key(day(k))===k&&r&&Array.isArray(r.e))d[k]={e:[...new Set(r.e)].filter(i=>typeof i==='string'&&Object.hasOwn(ex,i)),s:r.s?1:0}}return Object.keys(d).length?{v:1,days:d}:null}
+function merge(a,b){const d={...a.days};let n=0;for(const k in b.days){const h=d[k]||{e:[],s:b.days[k].s},m=b.days[k].e.filter(i=>!h.e.includes(i));if(m.length){d[k]={e:[...h.e,...m],s:h.s};n++}}return{S:{v:1,days:d},n}}
+</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),X=Object.fromEntries([...EX,...CARDIO].map(e=>[e.id,e])),U=Object.fromEntries(UNITS.map(u=>[u.id,u]));
+let S={v:1,days:{}},today=bjDay(),cur=today,open=null,B=null,turned=false;
+try{const x=JSON.parse(localStorage.getItem('light-body-log'));if(x&&x.days)S=x}catch(e){}
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+/* 计划里会练到的所有肌肉，算百分比用 */
+const TR=new Set();for(const k of KINDS)for(const i of plan(k).items){X[i.id].p.forEach(u=>TR.add(u));X[i.id].s.forEach(u=>TR.add(u))}
+const save=()=>{try{localStorage.setItem('light-body-log',JSON.stringify(S));return true}catch(e){alert('手机没存上这次打卡，可能是空间满了。先点最下面的“复制备份”存到备忘录。');return false}};
+const rec=k=>S.days[k]||{e:[],s:0};
+function put(k,r){S.days[k]={e:r.e,s:r.s?1:0};save();$('#chip').style.display='none';draw()}
+function draw(){
+  const r=rec(cur),P=plan(cur,r.s),x=xp(S,X),two=comeback(S,cur),has=r.e.length>0;
+  const pc=[...TR].reduce((a,u)=>a+1-Math.exp(-(x[u]||0)/300),0)/TR.size*100;$('#pct').textContent=(pc>=10?Math.round(pc):pc?Math.max(.1,pc).toFixed(1):0)+'%';
+  $('#week').innerHTML=[6,5,4,3,2,1,0].map(n=>{const k=add(today,-n),d=day(k);return`<button data-k="${k}" class="${done(S,k)?'ok':''} ${plan(k).rest?'rest':''}" aria-pressed="${k===cur}" aria-label="${d.getMonth()+1}月${d.getDate()}日${done(S,k)?'，已打卡':''}">${n?'周'+'日一二三四五六'[d.getDay()]:'今天'}<i class="num">${done(S,k)?'✓':d.getDate()}</i></button>`}).join('');
+  $('#title').textContent=(cur===today?'':'补打卡：')+P.t;$('#sub').textContent=has?(cur===today?'今天已经打卡了，多做的都是赚的':'这天已经打卡了'):P.rest||P.t==='养腰'?P.d:'做 1 组就算打卡'+(P.d?'。'+P.d:'');
+  $('#back2').style.display=two?'block':'none';$('#back2').textContent=has?'双倍经验已经加上了':'欢迎回来，这次打卡经验双倍';
+  const items=[...P.items,...r.e.filter(id=>X[id]&&!P.items.some(i=>i.id===id)).map(id=>({id,q:''}))];
+  $('#list').innerHTML=items.map(i=>{const on=r.e.includes(i.id),e=X[i.id];return`<div class="row ${on?'on':''}"><button class="tick" data-x="${i.id}" aria-pressed="${on}"><i>✓</i><span><b>${e.n}</b><small>${i.q}</small></span></button>${e.c?`<button class="how" data-h="${i.id}">${open===i.id?'收起':'怎么做'}</button>`:''}${open===i.id?`<p class="cue">${e.c}</p>`:''}</div>`}).join('');
+  const left=P.items.filter(i=>!r.e.includes(i.id)).length,A=$('#all');A.disabled=!left;A.textContent=left?(P.items.length===1?'做完了':has?'剩下的也做完了':'全部做完了'):cur===today?'今天全部完成':'全部完成';
+  $('#sore').textContent=r.s?'腰好了，换回原来的安排':'今天腰不舒服';$('#sore').style.display=cur<START?'none':'block';
+  if(B)B.paint(x,glow)}
+function gain(ids){const m=comeback(S,cur)?2:1,g={};ids.forEach(id=>{X[id].p.forEach(u=>g[u]=(g[u]||0)+10*m);X[id].s.forEach(u=>g[u]=(g[u]||0)+4*m)});const a=Object.keys(g).sort((p,q)=>g[q]-g[p]),G=$('#gain');
+  G.textContent=a.slice(0,2).map(u=>U[u].zh+' +'+g[u]).join('　')+(a.length>2?'　等 '+a.length+' 处':'');G.classList.remove('on');void G.offsetWidth;G.classList.add('on');$('#chip').style.display='none';if(B)B.pulse(a,a.filter(u=>g[u]>=10*m))}
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const r=rec(cur);
+  if(b.dataset.x){const id=b.dataset.x,on=r.e.includes(id);put(cur,{...r,e:on?r.e.filter(i=>i!==id):[...r.e,id]});if(!on)gain([id])}
+  else if(b.dataset.h){open=open===b.dataset.h?null:b.dataset.h;draw()}
+  else if(b.dataset.k){cur=b.dataset.k;open=null;draw()}
+  else if(b.id==='all'){const n=plan(cur,r.s).items.map(i=>i.id).filter(i=>!r.e.includes(i));put(cur,{...r,e:[...r.e,...n]});gain(n)}
+  else if(b.id==='sore'){put(cur,{...r,s:!r.s});scrollTo({top:0})}
+  else if(b.id==='copy'){if(!Object.keys(S.days).some(k=>done(S,k)))return say('还没有打卡，先不用备份');navigator.clipboard.writeText(JSON.stringify(S)).then(()=>say('已复制，粘贴到备忘录里存着'),()=>say('没复制成功，再点一次'))}
+  else if(b.id==='paste'){$('#box textarea').value='';$('#box').showModal()}
+  else if(b.id==='no')$('#box').close();
+  else if(b.id==='yes'){const t=$('#box textarea').value;$('#box').close();let o=null;try{o=clean(JSON.parse(t),X)}catch(e){}if(!o)return say('这段内容不是打卡备份，手机里的记录没动');const m=merge(S,o);if(!m.n)return say('备份里的打卡手机上都有，不用恢复');S=m.S;const ok=save();draw();if(ok)say('恢复好了，补回 '+m.n+' 天')}
+  else if(b.id==='turn'&&B)B.face(turned?'f':'b')});
+function facing(back){turned=back;$('#turn').textContent=back?'看正面':'看背面'}
+function info(u){const c=$('#chip');if(!u){c.style.display='none';return}const x=xp(S,X)[u]||0,l=level(x),need=n=>-300*Math.log(1-n/10),lo=l>1?need(l-1):0,hi=l<10?need(Math.max(1,l)):x;
+  c.innerHTML=`<div><b>${U[u].zh}</b><span class="num">${l?'等级 '+l:'还没点亮'}</span></div><small>${l>=10?'满级了':!TR.has(u)?'计划里没有专门练它的动作':!l?'做一次练到它的动作就会亮':'再 '+Math.max(1,Math.ceil(hi-x))+' 点经验升级'}</small><i><u style="width:${l>=10?100:Math.round((x-lo)/(hi-lo)*100)}%"></u></i>`;c.style.display='block'}
+let off='';function say(t){$('#sync').textContent=t||'打卡只存在这台手机里，删掉桌面图标就没了。'+off}
+/* 新版本在后台下载好以后，下次切回来时换上，用着的时候不会突然刷新 */
+let reg=null,swap=false;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(reg&&reg.waiting){swap=true;return reg.waiting.postMessage('SKIP')}if(reg)reg.update().catch(()=>{});const n=bjDay();if(n!==today){today=cur=n;draw()}});
+if(navigator.standalone===false)$('#add').style.display='block';
+draw();say();
+if('serviceWorker'in navigator){navigator.serviceWorker.addEventListener('controllerchange',()=>{if(swap)location.reload()});navigator.serviceWorker.register('sw.js').then(r=>reg=r).catch(()=>{});navigator.serviceWorker.ready.then(()=>{off='断网也能打开。';say()})}
+const sc=document.createElement('script');sc.src='body.js?9a536afffa';sc.onload=()=>{try{B=initBody($('#stage'),{pick:info,facing});draw()}catch(e){console.error(e);$('#turn').style.display='none';$('#gain').style.bottom='45%'}};sc.onerror=()=>$('#turn').style.display='none';document.body.append(sc);
+</script></body></html>
