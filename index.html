@@ -17,7 +17,7 @@ body::before{content:"";position:fixed;z-index:9;top:0;left:0;right:0;height:env
 #gain.on{animation:up 2.2s ease-out}@keyframes up{0%{opacity:0;transform:translateY(12px)}12%,70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
 #chip{position:absolute;left:16px;right:16px;bottom:10px;background:#253039f2;border-radius:14px;padding:10px 14px;display:none}#chip div{display:flex;justify-content:space-between;gap:12px}#chip small{color:var(--sub);font-size:14px}
 #chip i{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}#chip i u{display:block;height:100%;background:var(--hot)}
-#week,#wd{display:grid;grid-template-columns:repeat(7,1fr);padding:6px 12px 2px}#week button{display:grid;justify-items:center;gap:4px;font-size:13px;color:var(--sub);padding:5px 0}#week small{font-size:12px;line-height:1.2;color:var(--sub);margin-top:4px}#week .str{color:var(--ink)}#week .run{color:#8fc7ff}#week .swi{color:#7fe0c8}#week button:disabled{opacity:.35}
+#week,#wd{display:grid;grid-template-columns:repeat(7,1fr);padding:6px 12px 2px}#week button{display:grid;justify-items:center;gap:4px;font-size:13px;color:var(--sub);padding:5px 0}#week small{font-size:12px;line-height:1.2;color:var(--sub);margin-top:4px}#week .str{color:var(--ink)}#week .run{color:#8fc7ff}#week .wal{color:#7fe0c8}#week button:disabled{opacity:.35}
 #calbar,#wd{display:none}#calbar{align-items:center;padding:8px 12px 0}#calbar button{padding:9px 14px;font-size:15px;color:var(--sub)}#calbar button:disabled{opacity:.3}#prev,#next{font-size:22px!important;line-height:1}#mon{min-width:118px;text-align:center}#shut{margin-left:auto;background:var(--card);border-radius:20px;color:var(--ink)!important}#wd{justify-items:center;font-size:13px;color:var(--sub);padding-bottom:0}
 .cal #stage{display:none}.cal #calbar{display:flex}.cal #wd{display:grid}.cal #week .now i{border-color:var(--gold);color:var(--gold)}.cal #week .now.ok i{color:#2a1508}
 #week i{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:14px;color:var(--ink)}#week .rest i{border-style:dashed}#week .ok i{background:var(--hot);border-color:var(--hot);color:#2a1508;font-weight:700}
@@ -29,7 +29,7 @@ main{padding:14px 16px calc(env(safe-area-inset-bottom) + 108px)}h1{font-size:25
 .tick b{display:block;font-weight:600}.tick small{color:var(--sub);font-size:14px;display:block}.on .tick i{background:var(--hot);border-color:var(--hot);color:#2a1508;font-weight:700}.on .tick b{color:var(--hot)}
 .how{padding:0 16px;color:var(--sub);font-size:14px}.cue{grid-column:1/-1;margin:0;padding:0 16px 14px 58px;color:var(--ink);font-size:15px}
 #sore{display:block;margin:14px auto 0;color:var(--sub);padding:10px 16px;border:1px solid var(--line);border-radius:22px;font-size:15px}
-#sync{text-align:center;color:var(--sub);font-size:13px;margin:16px 0 0}#keep{display:flex;justify-content:center;gap:4px;margin:6px 0 18px}#keep button{color:var(--sub);font-size:14px;padding:10px 14px;text-decoration:underline;text-underline-offset:3px}dialog{width:calc(100% - 40px);max-width:480px;border:0;border-radius:18px;padding:18px;background:var(--card);color:var(--ink)}dialog::backdrop{background:#0009}dialog p{margin:0 0 10px;font-weight:600}dialog textarea,dialog input{width:100%;font:16px/1.4 inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;resize:none;-webkit-user-select:text;user-select:text}dialog div{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}dialog button{padding:11px 20px;border-radius:14px}#yes,#kyes{background:var(--hot);color:#2a1508;font-weight:700}
+#sync{text-align:center;color:var(--sub);font-size:13px;margin:16px 0 0}#keep{display:flex;justify-content:center;gap:4px;margin:6px 0 18px}#keep button{color:var(--sub);font-size:14px;padding:10px 14px;text-decoration:underline;text-underline-offset:3px}dialog{width:calc(100% - 40px);max-width:480px;border:0;border-radius:18px;padding:18px;background:var(--card);color:var(--ink)}dialog::backdrop{background:#0009}dialog p{margin:0 0 10px;font-weight:600}dialog textarea,dialog input{width:100%;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;resize:none;-webkit-user-select:text;user-select:text}dialog div{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}dialog button{padding:11px 20px;border-radius:14px}#yes,#kyes{background:var(--hot);color:#2a1508;font-weight:700}
 #src{text-align:center;color:var(--sub);font-size:12px;margin:0}#src a{color:inherit}
 #bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(env(safe-area-inset-bottom) + 12px);background:linear-gradient(#1a222900,#1a2229 32%);pointer-events:none}
 #all{pointer-events:auto;display:block;width:100%;max-width:528px;margin:0 auto;text-align:center;background:var(--hot);color:#2a1508;font-weight:700;font-size:18px;border-radius:18px;padding:15px}#all:active{transform:scale(.98)}#all:disabled{background:var(--card);color:var(--gold)}#all.back{background:var(--card);color:var(--ink)}.tick:disabled i{border-style:dotted}
@@ -224,21 +224,22 @@ const day=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,12)}
 const bjDay=(t=Date.now())=>new Date(t+8*3600e3).toISOString().slice(0,10); // 固定按北京时间算今天，和手机时区无关
 const add=(k,n)=>{const d=day(k);d.setDate(d.getDate()+n);return key(d)};
 /* 日历用：某个月的格子（周一开头，前面补空）、往前往后翻月 */
-const month=m=>{const[y,n]=m.split('-').map(Number);return[...Array((day(m+'-01').getDay()+6)%7).fill(''),...Array.from({length:new Date(y,n,0).getDate()},(_,i)=>m+'-'+pad(i+1))]};
+const month=m=>{const[y,n]=m.split('-').map(Number);return[...Array((day(m+'-01').getDay()+6)%7).fill(''),...Array.from({length:new Date(y,n,0,12).getDate()},(_,i)=>m+'-'+pad(i+1))]};
 const addMon=(m,n)=>{const[y,o]=m.split('-').map(Number);return key(new Date(y,o-1+n,1,12)).slice(0,7)};
 /* 肌肉图里没有的几项有氧，写法和 EX 一致 */
 const CARDIO=[
 {id:'run',n:'慢跑',p:['gastroc','soleus'],s:['vl','vm','rf','semit','semim','bf_l','gmax','gmed','tibant','diaphragm']},
 {id:'swim',n:'游泳',p:['lat','tmajor','pec_m'],s:['delt_f','delt_m','delt_r','tri_long','tri_lat','abs','obl_e','gmax','rf']},
+{id:'brisk',n:'快走',p:['gastroc','soleus','tibant'],s:['gmax','gmed','vl','vm','rf','semit','semim','bf_l']},
 {id:'walk',n:'走路 30 分钟',p:['soleus'],s:['gastroc','gmed','gmax','tibant']},
 ];
-/* 排期：一三五力量，二慢跑，六游泳，四、日休息 */
+/* 排期：一三五力量，二慢跑，六快走（游泳天冷先搁置，暖和了把 brisk 换回 swim），四、日休息 */
 function plan(k,sore){
   const w=day(k).getDay(),L=(id,q)=>({id,q});
   if(k<START)return{t:'准备周',d:'先把腰养好，能走就走',items:[L('walk','分几次走也行'),L('breath','躺着做 5 分钟')]};
   if(sore)return{t:'养腰',d:'今天只走路，一样算打卡',items:[L('walk','慢慢走，疼就停'),L('breath','躺着做 5 分钟')]};
   if(w===2)return{t:'慢跑',d:'跑不动就快走',items:[L('run','慢跑，或快走 30～40 分钟')]};
-  if(w===6)return{t:'游泳',d:'',items:[L('swim','1 小时左右')]};
+  if(w===6)return{t:'快走',d:'走到微微喘、还能说话',items:[L('brisk','45～60 分钟，太冷就去商场里走')]};
   if(w===4)return{t:'休息',d:'不用打卡，走走路也会亮一点',rest:1,items:[L('walk','想走就走')]};
   if(w===0)return{t:'休息和复盘',d:'量腰围，算这周体重平均数',rest:1,items:[L('walk','想走就走')]};
   const n=k<'2027-01-15'?2:3; // 前两周每个动作 2 组
@@ -272,10 +273,12 @@ async function push(c,api,get,set,ex){
   for(let i=0;i<4;i++){
     if(c.sha&&JSON.stringify(get())===c.sent)return'ok';
     if(!c.sha){const g=await api('GET');
-      if(g.s===200){c.sha=g.j.sha;let o=null;try{const w=atob(g.j.content.replace(/\s/g,''));if(w!==c.tried&&w!==c.sent)o=clean(JSON.parse(w),ex)}catch(e){}if(o){const m=merge(get(),o);if(m.n)set(m.S)}}
+      if(g.s===200){let w,o;try{w=atob(g.j.content.replace(/\s/g,''));o=JSON.parse(w)}catch(e){return'later'} // 云端那份看不懂就别动它
+        if(w!==c.tried&&w!==c.sent){o=clean(o,ex);if(o){const m=merge(get(),o);if(m.n)set(m.S)}}
+        c.sha=g.j.sha;c.sent=w} // 云端现有的都已经在手机里了，记下来，后面没传成也不会再合并一遍
       else if(g.s!==404)return fail(g.s)} // 404 是还没有这个文件；没权限的话下面写的时候会报
     const t=c.tried=JSON.stringify(get()),sha=c.sha;c.sha='';const p=await api('PUT',{message:'打卡 '+bjDay(),content:btoa(t),...(sha?{sha}:{})});
-    if(p.s===200||p.s===201){c.sha=p.j.content.sha;c.sent=t}else if(p.s!==409&&p.s!==422)return fail(p.s)}
+    if((p.s===200||p.s===201)&&p.j&&p.j.content){c.sha=p.j.content.sha;c.sent=t}else if(p.s!==409&&p.s!==422)return fail(p.s)}
   return'later'}
 </script>
 <script>
@@ -284,7 +287,8 @@ const $=s=>document.querySelector(s),X=Object.fromEntries([...EX,...CARDIO].map(
 let S={v:1,days:{}},C={t:'',sha:'',sent:'',bad:0},today=bjDay(),cur=today,mon='',open=null,B=null,turned=false,had=false;
 try{const x=JSON.parse(localStorage.getItem('light-body-log'));if(x&&x.days){S=x;had=true}}catch(e){}
 try{const x=JSON.parse(localStorage.getItem('light-body-cloud'));if(x&&x.t)C=x}catch(e){}
-if(!had)C.sha=C.sent=C.tried=''; // 手机里的记录没了：先从云端取回来，不能拿空的盖过去
+function keepC(){try{localStorage.setItem('light-body-cloud',JSON.stringify(C))}catch(e){}}
+if(!had&&C.t){C.sha=C.sent=C.tried='';keepC()} // 手机里的记录没了：先从云端取回来，不能拿空的盖过去。马上存下来，免得刚打一个勾就关掉，下次认不出来
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
 /* 计划里会练到的所有肌肉，算百分比用 */
 const TR=new Set();for(const k of KINDS)for(const i of plan(k).items){X[i.id].p.forEach(u=>TR.add(u));X[i.id].s.forEach(u=>TR.add(u))}
@@ -294,14 +298,14 @@ function put(k,r){S.days[k]={e:r.e,s:r.s?1:0};save();$('#chip').style.display='n
 /* 日历的一格；h 是上面的星期，整月视图里不写 */
 function cell(k,h){
   const r=rec(k),P=plan(k,r.s),d=day(k),ok=done(S,k),out=k<BEGIN&&!ok,miss=k<today&&trainDay(k)&&!ok,t=P.t.slice(0,2);
-  return`<button data-k="${k}" class="${ok?'ok':''} ${P.rest?'rest':''} ${k===today?'now':''}" ${out?'disabled':''} aria-pressed="${k===cur}" aria-label="${d.getMonth()+1}月${d.getDate()}日${out?'':'，'+P.t+(ok?'，已打卡':miss?'，漏了':'')}">${h||''}<i class="num">${ok&&h?'✓':d.getDate()}</i><small class="${miss||P.rest?'':{力量:'str',慢跑:'run',游泳:'swi'}[t]||''}">${out?'':miss?'漏了':t+(ok&&!h?'✓':'')}</small></button>`}
+  return`<button data-k="${k}" class="${ok?'ok':''} ${P.rest?'rest':''} ${k===today?'now':''}" ${out?'disabled':''} aria-pressed="${k===cur}" aria-label="${d.getMonth()+1}月${d.getDate()}日${out?'':'，'+P.t+(ok?'，已打卡':miss?'，漏了':'')}">${h||''}<i class="num">${ok&&h?'✓':d.getDate()}</i><small class="${miss||P.rest?'':{力量:'str',慢跑:'run',快走:'wal'}[t]||''}">${out?'':miss?'漏了':t+(ok&&!h?'✓':'')}</small></button>`}
 function draw(){
   const r=rec(cur),P=plan(cur,r.s),x=xp(S,X),fut=cur>today,two=!fut&&comeback(S,cur),has=r.e.length>0;
   const pc=[...TR].reduce((a,u)=>a+1-Math.exp(-(x[u]||0)/300),0)/TR.size*100;$('#pct').textContent=(pc>=10?Math.round(pc):pc?Math.max(.1,pc).toFixed(1):0)+'%';
   document.body.classList.toggle('cal',!!mon);
   $('#week').innerHTML=mon?month(mon).map(k=>k?cell(k):'<span></span>').join(''):[-3,-2,-1,0,1,2,3].map(n=>{const k=add(today,n);return cell(k,n?'周'+'日一二三四五六'[day(k).getDay()]:'今天')}).join('');
   if(mon){const[y,m]=mon.split('-').map(Number);$('#mon').textContent=y+' 年 '+m+' 月';$('#prev').disabled=mon<=BEGIN.slice(0,7);$('#next').disabled=mon>=addMon(today.slice(0,7),12)}
-  $('#title').textContent=(cur===today?'':fut?day(cur).getMonth()+1+' 月 '+day(cur).getDate()+' 日：':'补打卡：')+P.t;$('#sub').textContent=fut?'还没到，先看看要做什么'+(P.d?'。'+P.d:''):has?(cur===today?'今天已经打卡了，多做的都是赚的':'这天已经打卡了'):P.rest||P.t==='养腰'?P.d:'做 1 组就算打卡'+(P.d?'。'+P.d:'');
+  $('#title').textContent=(cur===today?'':fut?day(cur).getMonth()+1+' 月 '+day(cur).getDate()+' 日：':'补打卡：'+(day(cur).getMonth()+1)+' 月 '+day(cur).getDate()+' 日，')+P.t;$('#sub').textContent=fut?'还没到，先看看要做什么'+(P.d?'。'+P.d:''):has?(cur===today?'今天已经打卡了，多做的都是赚的':'这天已经打卡了'):P.rest||P.t==='养腰'?P.d:'做 1 组就算打卡'+(P.d?'。'+P.d:'');
   $('#back2').style.display=two?'block':'none';$('#back2').textContent=has?'双倍经验已经加上了':'欢迎回来，这次打卡经验双倍';
   const items=[...P.items,...r.e.filter(id=>X[id]&&!P.items.some(i=>i.id===id)).map(id=>({id,q:''}))];
   $('#list').innerHTML=items.map(i=>{const on=r.e.includes(i.id),e=X[i.id];return`<div class="row ${on?'on':''}"><button class="tick" data-x="${i.id}" aria-pressed="${on}" ${fut?'disabled':''}><i>✓</i><span><b>${e.n}</b><small>${i.q}</small></span></button>${e.c?`<button class="how" data-h="${i.id}">${open===i.id?'收起':'怎么做'}</button>`:''}${open===i.id?`<p class="cue">${e.c}</p>`:''}</div>`}).join('');
@@ -311,7 +315,7 @@ function draw(){
 function gain(ids){if(mon)return; // 日历开着时身体没显示
   const m=comeback(S,cur)?2:1,g={};ids.forEach(id=>{X[id].p.forEach(u=>g[u]=(g[u]||0)+10*m);X[id].s.forEach(u=>g[u]=(g[u]||0)+4*m)});const a=Object.keys(g).sort((p,q)=>g[q]-g[p]),G=$('#gain');
   G.textContent=a.slice(0,2).map(u=>U[u].zh+' +'+g[u]).join('　')+(a.length>2?'　等 '+a.length+' 处':'');G.classList.remove('on');void G.offsetWidth;G.classList.add('on');$('#chip').style.display='none';if(B)B.pulse(a,a.filter(u=>g[u]>=10*m))}
-document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const r=rec(cur);
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.disabled)return;const r=rec(cur);
   if(b.dataset.x){const id=b.dataset.x,on=r.e.includes(id);put(cur,{...r,e:on?r.e.filter(i=>i!==id):[...r.e,id]});if(!on)gain([id])}
   else if(b.dataset.h){open=open===b.dataset.h?null:b.dataset.h;draw()}
   else if(b.dataset.k){cur=b.dataset.k;open=null;draw()}
@@ -333,23 +337,26 @@ function facing(back){turned=back;$('#turn').textContent=back?'看正面':'看�
 function info(u){const c=$('#chip');if(!u){c.style.display='none';return}const x=xp(S,X)[u]||0,l=level(x),need=n=>-300*Math.log(1-n/10),lo=l>1?need(l-1):0,hi=l<10?need(Math.max(1,l)):x;
   c.innerHTML=`<div><b>${U[u].zh}</b><span class="num">${l?'等级 '+l:'还没点亮'}</span></div><small>${l>=10?'满级了':!TR.has(u)?'计划里没有专门练它的动作':!l?'做一次练到它的动作就会亮':'再 '+Math.max(1,Math.ceil(hi-x))+' 点经验升级'}</small><i><u style="width:${l>=10?100:Math.round((x-lo)/(hi-lo)*100)}%"></u></i>`;c.style.display='block'}
 /* 底部提示：带内容的是临时提示，留 5 秒；不带内容就显示现在的存放情况 */
-let off='',tip=0,going=0;
+let off='',tip=0,going=0,timer=0,linking=false;
 function say(t){if(t){tip=Date.now()+5000;setTimeout(say,5050)}else if(Date.now()<tip)return;
-  $('#sync').textContent=t||(!C.t?'打卡只存在这台手机里，删掉桌面图标就没了。':C.bad?'云端钥匙用不了了，打卡先存在手机里。点“云端备份”换一把。':C.sha&&JSON.stringify(S)===C.sent?'打卡已经存到云端。':going?'正在存到云端…':'打卡存在手机里，还没传到云端，下次打开会再传。')+off}
+  $('#sync').textContent=t||(linking?'正在连云端…':!C.t?'打卡只存在这台手机里，删掉桌面图标就没了。':C.bad?'云端钥匙用不了了，打卡先存在手机里。点“云端备份”换一把。':C.sha&&JSON.stringify(S)===C.sent?'打卡已经存到云端。':going||timer?'正在存到云端…':'打卡存在手机里，还没传到云端，下次打开会再传。')+off}
 /* 云端备份：一次只跑一个，排着队来 */
-let line=Promise.resolve(),timer=0;
-const api=t=>async(method,body)=>{if(body)keepC();try{const r=await fetch('https://api.github.com/repos/luoshu123/light-body-log/contents/log.json',{method,cache:'no-store',headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json'},body:body&&JSON.stringify(body),signal:AbortSignal.timeout(20000)});return{s:r.status,j:await r.json()}}catch(e){return{s:0}}};
-const up=c=>push(c,api(c.t),()=>S,n=>{S=n;save();draw()},X);
-const keepC=()=>{try{localStorage.setItem('light-body-cloud',JSON.stringify(C))}catch(e){}};
-function sync(wait){if(!C.t)return;clearTimeout(timer);going=1;say();timer=setTimeout(()=>{timer=0;line=line.then(async()=>{const c=C,r=await up(c);if(c===C){C.bad=r==='bad'?1:0;keepC()}}).catch(e=>console.error(e)).then(()=>{if(!timer)going=0;say()})},wait)}
+let line=Promise.resolve(),got=0;
+const api=c=>async(method,body)=>{if(body&&c===C)keepC();try{const r=await fetch('https://api.github.com/repos/luoshu123/light-body-log/contents/log.json',{method,cache:'no-store',headers:{Authorization:'Bearer '+c.t,Accept:'application/vnd.github+json'},body:body&&JSON.stringify(body),signal:AbortSignal.timeout(20000)});return{s:r.status,j:await r.json()}}catch(e){return{s:0}}};
+const cnt=()=>Object.keys(S.days).filter(k=>done(S,k)).length,up=c=>push(c,api(c),()=>S,n=>{const a=cnt();S=n;got=cnt()-a;save();draw()},X);
+/* 排队跑一个；going 是还没跑完的个数 */
+function run(f){going++;line=line.then(f).catch(e=>console.error(e)).then(()=>{going--;say()})}
+function sync(wait){if(!C.t)return;clearTimeout(timer);const go=()=>{timer=0;run(async()=>{const r=await up(C);C.bad=r==='bad'?1:0;keepC()})};if(wait)timer=setTimeout(go,wait);else go();say()} // 切到后台时 wait 是 0，当场就发
 /* 填了新钥匙：先试一次，能用才换上 */
-function link(t){say('正在连云端…');line=line.then(async()=>{const c={t,sha:'',sent:'',bad:0},n=()=>Object.keys(S.days).filter(k=>done(S,k)).length,a=n(),r=await up(c);if(r!=='ok')return say(r==='bad'?'这把钥匙用不了，没有换上':'连不上云端，等会儿再试');C=c;keepC();say(n()>a?'连上云端了，补回 '+(n()-a)+' 天打卡':'连上云端了，以后打卡自动存一份')}).catch(e=>console.error(e))}
+function link(t){linking=true;tip=0;say();run(async()=>{const c={t,sha:'',sent:'',tried:'',bad:0};got=0;const r=await up(c).finally(()=>linking=false);if(r!=='ok')return say(r==='bad'?'这把钥匙用不了，没有换上':'连不上云端，等会儿再试');C=c;keepC();say(got?'连上云端了，补回 '+got+' 天打卡':'连上云端了，以后打卡自动存一份')})}
+$('#kbox').addEventListener('close',()=>$('#kbox input').value='');
 /* 新版本在后台下载好以后，下次切回来时换上，用着的时候不会突然刷新 */
 let reg=null,swap=false;
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(timer)sync(0);return}sync(500);if(reg&&reg.waiting){swap=true;return reg.waiting.postMessage('SKIP')}if(reg)reg.update().catch(()=>{});const n=bjDay();if(n!==today){today=cur=n;draw()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(timer)sync(0);return}sync(500);if(reg&&reg.waiting){swap=true;return reg.waiting.postMessage('SKIP')}if(reg)reg.update().catch(()=>{});const n=bjDay();if(n!==today){today=cur=n;if(mon)mon=n.slice(0,7);draw()}});
 if(navigator.standalone===false)$('#add').style.display='block';
 draw();say();sync(1000);addEventListener('online',()=>sync(500));
 /* 身体下载完再装离线缓存，两边用同一份，不下两遍 */
-function offline(){if('serviceWorker'in navigator){navigator.serviceWorker.addEventListener('controllerchange',()=>{if(swap)location.reload()});navigator.serviceWorker.register('sw.js').then(r=>reg=r).catch(()=>{});navigator.serviceWorker.ready.then(()=>{off='断网也能打开。';say()})}}
-const sc=document.createElement('script');sc.src='body.js?abb7c3984b';sc.onload=()=>{$('#wait').remove();offline();try{B=initBody($('#stage'),{pick:info,facing});draw()}catch(e){console.error(e);$('#turn').style.display='none';$('#gain').style.bottom='45%'}};sc.onerror=()=>{$('#turn').style.display='none';$('#wait').textContent='身体没下载下来，不影响打卡，下次打开再试'};document.body.append(sc);
+function offline(){if(!reg&&'serviceWorker'in navigator){navigator.serviceWorker.addEventListener('controllerchange',()=>{if(swap)location.reload()});navigator.serviceWorker.register('sw.js').then(r=>reg=r).catch(()=>{});navigator.serviceWorker.ready.then(()=>{off='断网也能打开。';say()})}}
+if(navigator.serviceWorker&&navigator.serviceWorker.controller)offline(); // 已经装过缓存的，身体下没下来都要能更新
+const sc=document.createElement('script');sc.src='body.js?abb7c3984b';sc.onload=()=>{$('#wait').remove();if(!navigator.serviceWorker||!navigator.serviceWorker.controller)offline();try{B=initBody($('#stage'),{pick:info,facing});draw()}catch(e){console.error(e);$('#turn').style.display='none';$('#gain').style.bottom='45%'}};sc.onerror=()=>{$('#turn').style.display='none';$('#wait').textContent='身体没下载下来，不影响打卡，下次打开再试'};document.body.append(sc);
 </script></body></html>
