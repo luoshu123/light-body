@@ -506,7 +506,7 @@ async function commit(up){const git=(p,b,m='POST')=>gh(C.t,'/git/'+p,m,b),no=p=>
   return false}
 const mine=id=>localStorage.getItem(UP+'food/'+id+'.jpg')||localStorage.getItem(UP+'food/'+id+'.json');
 /* 等到了没有：手机上传完了，而且结果用的正是刚传的那一版 */
-const got1=id=>{if(!F[id]||mine(id)||snap&&snap.some(x=>x.id===id))return false;const[j,n]=F[id].s.split('+');return(!W[id].jpg||W[id].jpg===j)&&(!W[id].json||W[id].json===n)};
+const got1=id=>{if(!F[id]||mine(id)||snap&&snap.some(x=>x.id===id))return false;const[j,n]=F[id].s.split('+');return(W[id].del||!W[id].jpg||W[id].jpg===j)&&(!W[id].json||W[id].json===n)};
 let again=0;function watch(){const n=todo().length;left=Object.keys(W).some(id=>!mine(id))?45:1;if(Object.keys(W).length)draw();clearTimeout(eye);peek();clearTimeout(again);if((n||bin.length)&&!document.hidden&&!C.bad)again=setTimeout(feed,15000)} // 没传完的 15 秒后再试
 let nth=0,kept=false;
 async function peek(){if(!C.t)return;const me=++nth,r=await gh(C.t,'food.json','GET',null,{Accept:'application/vnd.github.raw+json',...(ftag?{'If-None-Match':ftag}:{})});
