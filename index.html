@@ -53,7 +53,7 @@ h2{font-size:20px;margin:26px 0 2px}#eat>p{margin:0 0 10px;color:var(--sub);font
 <main><div id="add">点浏览器的“分享”，选“添加到主屏幕”，以后从桌面图标打开。</div><h1 id="title"></h1><p id="sub"></p><div id="back2"></div><div id="list"></div><button id="sore"></button><section id="eat"></section><div id="bod"><label>体重<input id="kg" inputmode="decimal" autocomplete="off" aria-label="早上体重，公斤">公斤</label><label>腰围<input id="cm" inputmode="decimal" autocomplete="off" aria-label="腰围，厘米">厘米</label></div><details id="wk"><summary>本周小结</summary><div></div></details><p id="sync"></p><div id="keep"><button id="copy">复制备份</button><button id="paste">恢复备份</button><button id="cloud">云端备份</button></div><p id="src">立体模型来自 <a target="_blank" rel="noopener" href="https://www.z-anatomy.com/">Z-Anatomy</a>（<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a>），源自 BodyParts3D, © The Database Center for Life Science。做了减面和重新上色，改动后的模型同样按 CC BY-SA 4.0 提供。三维显示用 three.js（MIT）。</p></main>
 <dialog id="box"><p>把之前复制的备份粘贴到这里</p><textarea rows="5" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="备份内容"></textarea><div><button id="no">取消</button><button id="yes">恢复</button></div></dialog>
 <dialog id="kbox"><p>把云端钥匙填在这里</p><input type="text" style="-webkit-text-security:disc" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="云端钥匙"><div><button id="kno">取消</button><button id="kyes">连上</button></div></dialog>
-<dialog id="big"><img alt="这张照片"><div><button class="no" id="bigx">删掉这张</button><button id="bigk">关</button></div></dialog>
+<dialog id="big"><img alt="这张照片"><div><button class="no" id="bigx">删掉这张</button><button id="bigk" autofocus>关</button></div></dialog>
 <dialog id="nbox"><p></p><textarea rows="3" maxlength="300" autocomplete="off"></textarea><div><button id="nno">取消</button><button id="nyes">好了</button></div></dialog>
 <div id="undo" role="status"><span></span><button id="undob">撤回</button></div>
 <input type="file" id="cam" accept="image/*" capture="environment" hidden><input type="file" id="pic" accept="image/*" multiple hidden>
@@ -300,19 +300,22 @@ function cleanG(g){const o={};for(const k in g||{}){const x=g[k];if(!/^20\d\d-\d
   o[k]={a:(Array.isArray(x.a)?x.a:[]).map(String),k:num(x.k),p:num(x.p),t:String(x.t||''),i:(Array.isArray(x.i)?x.i:[]).filter(Array.isArray).map(r=>[String(r[0]),num(r[1]),num(r[2]),num(r[3])])}}return o}
 /* 记在哪顿，和电脑 food.py 的 slot() 一样：改过的听改的；编号末段第一个字母就是餐别；老编号 a 按钟点算 */
 const slot=(id,m)=>{if(SLOT[m])return m;const c=id[18];if(c!=='a')return SLOT[c]?c:'s';const h=+id.slice(11,13)+id.slice(13,15)/60;return h>=4&&h<10?'e':h>=10&&h<14.5?'n':h>=17&&h<21?'d':'s'};
-/* 那天的每一顿：r 是结果（没有就是还没估），ok 是结果用的正好是现在这几张；不正好就先用沾边的旧结果顶着，两顿并一顿时把两份加起来 */
-function meals(F,G,k){const o={},D=Object.keys(G).filter(x=>x.startsWith(k)).map(x=>G[x]);
+/* 那天的每一顿：r 是结果（没有就是还没估），ok 是结果用的正好是现在这几张、说明也没改过（w 是手机上刚改、电脑还没回话的）。
+   不正好就先用沾边的旧结果顶着，两顿并一顿时把两份加起来；一份结果只用一次，不会算两遍 */
+function meals(F,G,k){const o={},D=Object.keys(G).filter(x=>x.startsWith(k)).map(x=>G[x]),used=new Set();
   for(const id of Object.keys(F).sort())if(id.startsWith(k)&&!F[id].del&&(F[id].j||F[id].u)){const c=slot(id,F[id].m);(o[c]=o[c]||[]).push(id)}
-  return Object.keys(SLOT).filter(c=>o[c]).map(c=>{const ids=o[c],hit=D.find(r=>r.a.length===ids.length&&ids.every(i=>r.a.includes(i))),near=hit?[hit]:D.filter(r=>r.a.some(i=>ids.includes(i))); // 整顿挪到别的餐时，结果还记在原来那顿名下，照样认得出
-    return{c,key:k+'_'+c,ids,ok:!!hit,r:near.length?{...near[0],k:near.reduce((n,r)=>n+r.k,0),p:near.reduce((n,r)=>n+r.p,0),i:near.flatMap(r=>r.i||[]),a:near.flatMap(r=>r.a)}:null}})}
-function eaten(F,G,k){const o={k:0,p:0,n:0};for(const{r}of meals(F,G,k))if(r){o.k+=r.k;o.p+=r.p;o.n++}return o}
+  const M=Object.keys(SLOT).filter(c=>o[c]).map(c=>{const ids=o[c],hit=D.find(r=>r.a.length===ids.length&&ids.every(i=>r.a.includes(i)));if(hit)used.add(hit);return{c,key:k+'_'+c,ids,ok:!!hit&&!ids.some(i=>F[i].w),r:hit||null}}); // 整顿挪到别的餐时，结果还记在原来那顿名下，照样认得出
+  for(const m of M)if(!m.r){const near=D.filter(r=>!used.has(r)&&r.a.some(i=>m.ids.includes(i)));near.forEach(r=>used.add(r));if(near.length)m.r={...near[0],k:near.reduce((n,r)=>n+r.k,0),p:near.reduce((n,r)=>n+r.p,0),i:near.flatMap(r=>r.i||[]),a:near.flatMap(r=>r.a)}}
+  return M}
+/* 合计；n 是有数的几顿，w 是还在估的几顿 */
+function eaten(F,G,k){const o={k:0,p:0,n:0,w:0};for(const{r,ok}of meals(F,G,k)){if(r){o.k+=r.k;o.p+=r.p;o.n++}if(!ok)o.w++}return o}
 /* 每周小结，规则照健身计划的“周日复盘”。一天不到 1200 千卡算没记全，不参与平均 */
 function weekly(S,F,G,k,today){
   const m=add(k,-((day(k).getDay()+6)%7)),wk=n=>[0,1,2,3,4,5,6].map(i=>add(m,n*7+i)),avg=a=>a.reduce((x,y)=>x+y,0)/a.length,B=S.body||{};
-  const tr=wk(0).filter(d=>d<=today&&trainDay(d)),eat=wk(0).map(d=>eaten(F,G,d)).filter(x=>x.n),full=eat.filter(x=>x.k>=1200);
+  const tr=wk(0).filter(d=>d<=today&&trainDay(d)),eat=wk(0).map(d=>eaten(F,G,d)).filter(x=>x.n||x.w),full=eat.filter(x=>x.k>=1200&&!x.w);
   const W=n=>{const a=wk(n).map(d=>B[d]&&B[d].w).filter(Boolean);return a.length>1?avg(a):0},w=[W(0),W(-1),W(-2)];
   const cs=Object.keys(B).filter(d=>B[d].c&&d<=wk(0)[6]).sort(),c=cs.length&&cs.at(-1)>=m?B[cs.at(-1)].c:0,c0=c&&cs.length>1?B[cs.at(-2)].c:0;
-  const r={from:m,to:wk(0)[6],plan:tr.length,did:tr.filter(d=>done(S,d)).length,eat:full.length,part:eat.length-full.length,k:full.length?Math.round(avg(full.map(x=>x.k))):0,p:full.length?Math.round(avg(full.map(x=>x.p))):0,w:w[0],w1:w[1],c,c0,tip:[]};
+  const r={from:m,to:wk(0)[6],plan:tr.length,did:tr.filter(d=>done(S,d)).length,eat:full.length,part:eat.filter(x=>x.k<1200&&!x.w).length,wait:eat.filter(x=>x.w).length,k:full.length?Math.round(avg(full.map(x=>x.k))):0,p:full.length?Math.round(avg(full.map(x=>x.p))):0,w:w[0],w1:w[1],c,c0,tip:[]};
   const down=w[1]-w[0];
   if(w[0]&&w[1])r.tip.push(down>.5?'体重掉得有点快，每天多吃一点，免得掉肌肉':down>=.05?'体重在往下走，照现在这样吃':w[2]&&w[2]-w[1]<.05?'连着两周没降，每天少吃 100～150 千卡，约小半碗饭':'这周没降，先不改，看下周');
   if(r.p&&r.p<EAT.p[0])r.tip.push('蛋白质每天还差约 '+(EAT.p[0]-r.p)+' g');
@@ -390,7 +393,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
   else if(b.dataset.fe)ask(b.dataset.fe);
   else if(b.dataset.fo){fopen=fopen===b.dataset.fo?'':b.dataset.fo;draw()}
   else if(b.dataset.fm){moving=moving===b.dataset.fm?'':b.dataset.fm;draw()}
-  else if(b.dataset.to){const m=meal(moving),to=b.dataset.to;moving=blank='';if(m){wipe();const L=live(),was=m.ids.map(i=>[i,L[i].m||'']);if(m.ids.every(i=>patch(i,{m:to})))toast('已改成'+SLOT[to],()=>{was.every(([i,o])=>patch(i,{m:o}));send()})}send();show(to)}
+  else if(b.dataset.to){const m=meal(moving),to=b.dataset.to;moving=blank='';if(m)step(m.ids,'已改成'+SLOT[to],()=>m.ids.every(i=>patch(i,{m:to})));draw();show(to)}
   else if(b.dataset.fn){blank=b.dataset.fn;draw();show(blank)}
   else if(b.dataset.fx){blank='';draw()}
   else if(b.dataset.fd){const m=meal(b.dataset.fd);if(m)drop(m.ids,'整顿'+SLOT[m.c])}
@@ -398,7 +401,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
   else if(b.dataset.big)big(b.dataset.big);
   else if(b.id==='bigk')$('#big').close();
   else if(b.id==='bigx'){$('#big').close();drop([bigid],'一张照片')}
-  else if(b.id==='undob'){const f=undo;toast();if(f)f()}
+  else if(b.id==='undob')back()
   else if(b.id==='nno')$('#nbox').close();
   else if(b.id==='nyes'){const n=$('#nbox textarea').value.trim();$('#nbox').close();word(nid,n)}
   else if(b.id==='turn'&&B)B.face(turned?'f':'b')});
@@ -411,7 +414,7 @@ function say(t){if(t){tip=Date.now()+5000;setTimeout(say,5050)}else if(Date.now(
   $('#sync').textContent=t||(linking?'正在连云端…':!C.t?'打卡只存在这台手机里，删掉桌面图标就没了。':C.bad?'云端钥匙用不了了，打卡先存在手机里。点“云端备份”换一把。':C.sha&&JSON.stringify(S)===C.sent?'打卡已经存到云端。':going||timer?'正在存到云端…':'打卡存在手机里，还没传到云端，下次打开会再传。')+off}
 /* 云端备份：一次只跑一个，排着队来 */
 let line=Promise.resolve(),got=0;
-async function gh(t,path,method,body,h){try{const r=await fetch('https://api.github.com/repos/luoshu123/light-body-log/contents/'+path,{method,cache:'no-store',headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json',...h},body:body&&JSON.stringify(body),signal:AbortSignal.timeout(method==='PUT'?60000:20000)});return{s:r.status,tag:r.headers.get('etag'),j:r.status===304?null:await r.json()}}catch(e){return{s:0}}}
+async function gh(t,path,method,body,h){try{const r=await fetch('https://api.github.com/repos/luoshu123/light-body-log/'+(path[0]==='/'?path.slice(1):'contents/'+path),{method,cache:'no-store',headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json',...h},body:body&&JSON.stringify(body),signal:AbortSignal.timeout(method==='GET'?20000:60000)});return{s:r.status,tag:r.headers.get('etag'),j:r.status===304?null:await r.json()}}catch(e){return{s:0}}}
 const api=c=>(method,body)=>{if(body&&c===C)keepC();return gh(c.t,'log.json',method,body)};
 const cnt=()=>Object.keys(S.days).filter(k=>done(S,k)).length,up=c=>push(c,api(c),()=>S,n=>{const a=cnt();S=n;got+=cnt()-a;save();draw()},X);
 /* 排队跑一个；going 是还没跑完的个数 */
@@ -424,29 +427,33 @@ function link(t){linking++;tip=0;say();run(async()=>{const c={t,sha:'',sent:'',t
    照片和说明先存进手机的待传队列，再传到 food/；电脑估好写回 food.json。
    F、G 是电脑写回来的（见 logic.js），W 是手机上刚加、刚改、刚删还在等结果的：传上去后记下文件编号 jpg、json，结果里的编号对上了才算等到。
    T 是小图，只存在手机里；aim 是照片要记到哪顿，空着就按现在的钟点；blank 是点了“＋早饭”还没内容的空卡片；
-   bin 是刚删、还能撤回的：先藏起来，8 秒后（或者离开页面时）才真删，所以撤回不用重传也不用重估 */
+   bin 是刚删、先藏起来的。删除和改餐 8 秒内能撤回：snap 记着动过的几条原来的样子，这段时间什么都不上传，
+   过了 8 秒（或者离开页面、又记了别的）才一起传，所以撤回就是原样放回去，电脑不会知道，也不用重估 */
 const UP='light-body-up:',ups=()=>Object.keys(localStorage).filter(k=>k.startsWith(UP)).sort(),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
-let F=cleanF(load('light-body-food',{}).e),G=cleanG(load('light-body-food',{}).g),W=load('light-body-wait',{}),T=load('light-body-mini',{}),ftag='',picking=false,pt=0,aim='',fopen='',moving='',blank='',undo=null,ut=0,busy=false,bin=load('light-body-bin',[]),nid='',eye=0,left=0,sending=false;
+let F=cleanF(load('light-body-food',{}).e),G=cleanG(load('light-body-food',{}).g),W=load('light-body-wait',{}),T=load('light-body-mini',{}),ftag='',picking=false,pt=0,aim='',fopen='',moving='',blank='',snap=null,ut=0,busy=false,bin=load('light-body-bin',[]),nid='',eye=0,left=0,sending=false;
 /* 存进手机；放不下时小图先让位再试一次 */
 const keep=(k,v)=>{const put=()=>{try{localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v));return true}catch(e){return false}};if(put())return true;if(k==='light-body-mini'||!localStorage.getItem('light-body-mini'))return false;T={};localStorage.removeItem('light-body-mini');return put()};
 /* 手机上的改动盖在电脑写回来的上面 */
-const live=()=>{const o={...F};for(const id in W)o[id]={...F[id],...W[id]};for(const id of bin)if(o[id])o[id]={...o[id],del:1};return o},meal=key=>meals(live(),G,key.slice(0,10)).find(m=>m.key===key);
+const live=()=>{const o={...F};for(const id in W)o[id]={...F[id],...W[id],w:W[id].j||W[id].u!==undefined}; // 只改了哪顿的不用重估
+  for(const id of bin)if(o[id])o[id]={...o[id],del:1};return o},meal=key=>meals(live(),G,key.slice(0,10)).find(m=>m.key===key);
 const b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s)));
 /* 新的一条：末段第一个字母是餐别，a 是按现在的钟点算 */
 const newId=(c,d=cur)=>{let id;do id=d+'_'+new Date(Date.now()+8*3600e3).toISOString().slice(11,19).replace(/:/g,'')+'_'+(c||'a')+'0123456789cdefghjkmnpqrstuvwxyz'[Math.floor(Math.random()*31)];while(F[id]||W[id]);return id};
 /* 先存进手机，两样都存上才算，不然原样退回去。改完一批再叫一次 send() */
+let mute=false;
 function queue(id,ext,data,w){const k=UP+'food/'+id+'.'+ext,was=localStorage.getItem(k),old=W[id];W[id]={...old,...w};delete W[id][ext];
   if((ext==='jpg'&&ups().filter(x=>x.endsWith('jpg')).length>=10)||!(keep(k,data)&&keep('light-body-wait',W))){
-    if(old)W[id]=old;else delete W[id];if(was===null)localStorage.removeItem(k);else keep(k,was);keep('light-body-wait',W);alert('没存上：手机里等着上传的太多了。连上网，等前面的传完再试。');return false}
+    if(old)W[id]=old;else delete W[id];if(was===null)localStorage.removeItem(k);else keep(k,was);keep('light-body-wait',W);if(!mute)alert('没存上：手机里等着上传的太多了。连上网，等前面的传完再试。');return false}
   return true}
 const send=()=>{feed();draw()};
 /* 说明、改到哪顿、删没删都在这条的 json 里，每次写全 */
 function patch(id,p){const x={...F[id],...W[id],...p};return queue(id,'json',b64(JSON.stringify({...(x.u?{n:x.u}:{}),...(x.m?{m:x.m}:{}),...(x.del?{del:1}:{})})),p)}
 function shrink(m,w,h,q,cut){const c=document.createElement('canvas'),s=cut?Math.min(m.naturalWidth,m.naturalHeight):0;c.width=w;c.height=h;const g=c.getContext('2d');if(cut)g.drawImage(m,(m.naturalWidth-s)/2,(m.naturalHeight-s)/2,s,s,0,0,w,h);else g.drawImage(m,0,0,w,h);const d=c.toDataURL('image/jpeg',q);c.width=c.height=0;return d}
-function mini(id,m){delete T[id];T[id]=shrink(m,168,168,.6,true);for(const k of Object.keys(T).slice(0,-30))delete T[k];keep('light-body-mini',T)} // 只留最近看过的 30 张
-async function photo(file,c,d0){const u=URL.createObjectURL(file);try{const m=new Image();m.src=u;await m.decode();if(!m.naturalWidth||!m.naturalHeight)throw 0;const z=Math.min(1,1024/Math.max(m.naturalWidth,m.naturalHeight)),d=shrink(m,Math.round(m.naturalWidth*z),Math.round(m.naturalHeight*z),.62).split(',')[1];if(!d)throw 0;
-  const id=newId(c,d0);if(!queue(id,'jpg',d,{j:1}))return false;mini(id,m);send();return slot(id)}catch(e){alert('这张照片打不开，换一张试试')}finally{URL.revokeObjectURL(u)}}
-for(const s of['#cam','#pic']){const f=$(s);f.addEventListener('change',async()=>{const l=[...f.files],c=aim,d=cur;let to='';clearTimeout(pt);busy=picking=true;for(const x of l){const r=await photo(x,c,d);if(r===false)break;to=r||to}f.value='';busy=picking=false;if(to){blank='';draw();show(to)}});f.addEventListener('cancel',()=>picking=false)}
+function mini(id,m){delete T[id];T[id]=shrink(m,168,168,.6,true);for(const k of Object.keys(T).slice(0,-30)){delete T[k];if(!k.startsWith(cur))asked.delete(k)}keep('light-body-mini',T)} // 只留最近看过的 30 张
+async function photo(file,c,d0){settle();const u=URL.createObjectURL(file);try{const m=new Image();m.src=u;await m.decode();if(!m.naturalWidth||!m.naturalHeight)throw 0;const z=Math.min(1,1024/Math.max(m.naturalWidth,m.naturalHeight)),d=shrink(m,Math.round(m.naturalWidth*z),Math.round(m.naturalHeight*z),.62).split(',')[1];if(!d)throw 0;
+  const id=newId(c,d0);if(!queue(id,'jpg',d,{j:1}))return false;mini(id,m);draw();return slot(id)}catch(e){alert('这张照片打不开，换一张试试')}finally{URL.revokeObjectURL(u)}}
+for(const s of['#cam','#pic']){const f=$(s);f.addEventListener('change',async()=>{const l=[...f.files],c=aim,d=cur;let to='';clearTimeout(pt);busy=picking=true;for(const x of l){const r=await photo(x,c,d);if(r===false)break;to=r||to}f.value='';busy=picking=false;if(to)blank='';send();if(to)show(to)}) // 一次选了几张，都存好了再一起传
+  ;f.addEventListener('cancel',()=>picking=false)}
 /* 滑到那一顿 */
 const show=c=>{const e=$('.food[data-c="'+c+'"]');if(e)e.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 /* 看大图：先放小图顶着，手机里还有原图就用，没有就去云端取 */
@@ -460,52 +467,74 @@ if(window.visualViewport)for(const e of['resize','scroll'])visualViewport.addEve
 /* 一顿的说明：那顿所有写过的话连在一起改；没照片没写过的就新建一条 */
 const said=key=>{const m=meal(key),L=live();return m?m.ids.map(i=>L[i].u).filter(Boolean).join('；'):''};
 function ask(key){nid=key;const m=meal(key);$('#nbox p').textContent=m?'哪里不对、漏了什么，写一句。比如：饭只吃了一半，还有一碗汤':SLOT[key[11]]+'吃了什么，写清楚分量。比如：一碗牛肉面、一个卤蛋';$('#nbox textarea').value=said(key);$('#nbox').showModal()}
-function word(key,n){if(n===said(key))return;const m=meal(key),L=live(),had=m?m.ids.filter(i=>L[i].u):[];
-  if(!had.length)patch(newId(key[11]),{u:n});else if(n)had.forEach((id,i)=>patch(id,{u:i?'':n}));else{had.filter(i=>L[i].j).forEach(id=>patch(id,{u:''}));const o=had.filter(i=>!L[i].j);if(o.length)drop(o,o.length===m.ids.length?'整顿'+SLOT[m.c]:'写的那句')}
+function word(key,n){if(n===said(key))return;settle();const m=meal(key),L=live(),had=m?m.ids.filter(i=>L[i].u):[];
+  if(!had.length)patch(newId(key[11]),{u:n});else if(n)whole(had,()=>had.every((id,i)=>patch(id,{u:i?'':n})));
+  else step(had,had.length===m.ids.length&&!had.some(i=>L[i].j)?'已删掉整顿'+SLOT[m.c]:'已删掉写的那句',()=>had.every(id=>L[id].j?patch(id,{u:''}):hide([id])));
   blank='';send();show(key[11])}
+/* 几条一起改：要么全存上，要么全退回原样 */
+const copy=ids=>ids.map(id=>{const k=UP+'food/'+id+'.json';return{id,k,w:W[id]&&{...W[id]},j:localStorage.getItem(k),b:bin.includes(id)}});
+function restore(old){for(const{id,k,w,j,b}of old){if(w)W[id]=w;else delete W[id];if(j===null)localStorage.removeItem(k);else keep(k,j);bin=bin.filter(i=>i!==id);if(b)bin.push(id)}keep('light-body-wait',W);keep('light-body-bin',bin)}
+function whole(ids,f){const old=copy(ids);if(f())return old;restore(old);return null}
+/* 能撤回的一步。接连几步算一批，一起撤回 */
+function step(ids,name,f){const old=whole(ids,f);if(!old)return draw();name=snap?'改了几处':name;snap=[...(snap||[]),...old.filter(x=>!(snap||[]).some(y=>y.id===x.id))];fopen=moving='';toast(name);draw()}
+function back(){const s=snap;snap=null;toast();if(s)restore(s);send()}
+function settle(){if(!snap)return;snap=null;toast();wipe();send()}
+const hide=ids=>{bin=[...new Set([...bin,...ids])];return keep('light-body-bin',bin)},drop=(ids,name)=>step(ids,'已删掉'+name,()=>hide(ids));
 /* 底下的提示条，8 秒后收走 */
-function toast(t,f){clearTimeout(ut);undo=f||null;$('#undo').classList.toggle('on',!!t);document.body.classList.toggle('un',!!t);if(t){$('#undo span').textContent=t;ut=setTimeout(()=>{toast();wipe()},8000)}}
-/* 删掉不问。接连删几样算一批，一起撤回 */
-function drop(ids,name){name=bin.length?'刚才那几样':name;bin=[...new Set([...bin,...ids])];keep('light-body-bin',bin);fopen=moving='';draw();toast('已删掉'+name,()=>{bin=[];keep('light-body-bin',bin);send()})}
-/* 真删：还没传的直接从手机里拿掉，传过的写个删除标记 */
-function wipe(){if(!bin.length)return;for(const id of bin){localStorage.removeItem(UP+'food/'+id+'.jpg');if(!F[id]&&W[id]&&!W[id].sent){localStorage.removeItem(UP+'food/'+id+'.json');delete W[id];keep('light-body-wait',W)}else patch(id,{del:1})}
-  bin=[];keep('light-body-bin',bin);send()}
-/* 把队列传完，再等电脑的结果 */
-function feed(){if(!C.t)return;sending=ups().length>0;run(async()=>{if(!sending&&ups().length){sending=true;draw()}for(const k of ups()){const path=k.slice(UP.length),id=path.slice(5,-path.split('.').pop().length-1),data=localStorage.getItem(k);let sha,ok=false;if(!data||bin.includes(id))continue;if(W[id]){W[id].sent=1;keep('light-body-wait',W)}
-    for(let i=0;i<4&&!ok;i++){const p=await gh(C.t,path,'PUT',{message:'吃的',content:data,...(sha?{sha}:{})});if(p.s===200||p.s===201){ok=true;if(C.bad){C.bad=0;keepC()}if(W[id]&&p.j&&p.j.content&&localStorage.getItem(k)===data){W[id][path.split('.').pop()]=p.j.content.sha.slice(0,8);keep('light-body-wait',W)}}else if(p.s===401||p.s===403||p.s===404){C.bad=1;keepC();break}else if(p.s===409||p.s===422){const g=await gh(C.t,path,'GET');sha=g.s===200&&g.j?g.j.sha:undefined}else break}
-    if(!ok)break;if(localStorage.getItem(k)===data)localStorage.removeItem(k)}
+function toast(t){clearTimeout(ut);$('#undo').classList.toggle('on',!!t);document.body.classList.toggle('un',!!t);if(t){$('#undo span').textContent=t;ut=setTimeout(settle,8000)}}
+/* 真删：还没传的直接从手机里拿掉，传过的写个删除标记。标记没写全就整批留在 bin 里，下次传东西前再来 */
+function wipe(){if(!bin.length)return;const sent=bin.filter(id=>F[id]||W[id]&&W[id].sent);for(const id of bin){localStorage.removeItem(UP+'food/'+id+'.jpg');if(!sent.includes(id)){localStorage.removeItem(UP+'food/'+id+'.json');delete W[id]}}
+  bin=sent;mute=true;if(whole(sent,()=>sent.every(id=>patch(id,{del:1}))))bin=[];mute=false;keep('light-body-wait',W);keep('light-body-bin',bin)}
+/* 把队列传完，再等电脑的结果。能撤回的那 8 秒里先不传 */
+const todo=()=>ups().filter(k=>!bin.includes(k.slice(UP.length+5).split('.')[0]));
+function feed(){if(!C.t||snap||busy)return;wipe();sending=todo().length>0;run(async()=>{const up=snap||busy?[]:todo().map(k=>{const[id,ext]=k.slice(UP.length+5).split('.');return{k,id,ext,path:k.slice(UP.length),data:localStorage.getItem(k)}}).filter(x=>x.data);
+  if(up.length){if(!sending){sending=true;draw()}
+    if(await commit(up))for(const x of up)if(localStorage.getItem(x.k)===x.data)localStorage.removeItem(x.k)}
   sending=false;watch()})}
+/* 这一批合成一次提交，电脑要么全看到、要么全看不到。传到一半断了，下次整批再来，内容一样就不会重复 */
+let blobs={}; // 内容传上去过的，重来时不用再传
+async function commit(up){const git=(p,b,m='POST')=>gh(C.t,'/git/'+p,m,b),no=p=>{if([401,403,404].includes(p.s)){C.bad=1;keepC()}return false};
+  for(const x of up){const o=blobs[x.k];if(o&&o.data===x.data){x.sha=o.sha;continue}const p=await git('blobs',{content:x.data,encoding:'base64'});if(p.s!==201)return no(p);x.sha=p.j.sha;blobs[x.k]=x}
+  for(let i=0;i<5;i++){const b=await gh(C.t,'/branches/main','GET');if(b.s!==200)return no(b);
+    const t=await git('trees',{base_tree:b.j.commit.commit.tree.sha,tree:up.map(x=>({path:x.path,mode:'100644',type:'blob',sha:x.sha}))});if(t.s!==201)return no(t);
+    const c=await git('commits',{message:'吃的',tree:t.j.sha,parents:[b.j.commit.sha]});if(c.s!==201)return no(c);
+    if(snap||busy||todo().length!==up.length||up.some(x=>localStorage.getItem(x.k)!==x.data))return false; // 传的时候又删了、改了、添了：这次不算，等定下来一起传
+    for(const x of up)if(W[x.id]){W[x.id].sent=1;W[x.id][x.ext]=x.sha.slice(0,8)}if(!keep('light-body-wait',W))return false; // 得先记住传过了、传的是哪一版，不然重开后会漏删云端那份，或者把旧结果当成新的
+    
+    const r=await git('refs/heads/main',{sha:c.j.sha},'PATCH');if(r.s===200){blobs={};if(C.bad){C.bad=0;keepC()}return true}
+    if(r.s!==422&&r.s!==409)return no(r);await new Promise(f=>setTimeout(f,600))} // 电脑正好也在写，拿最新的再来
+  return false}
 const mine=id=>localStorage.getItem(UP+'food/'+id+'.jpg')||localStorage.getItem(UP+'food/'+id+'.json');
 /* 等到了没有：手机上传完了，而且结果用的正是刚传的那一版 */
-const got1=id=>{if(!F[id]||mine(id))return false;const[j,n]=F[id].s.split('+');return(!W[id].jpg||W[id].jpg===j)&&(!W[id].json||W[id].json===n)};
-let again=0;function watch(){const n=ups().length;left=Object.keys(W).some(id=>!mine(id))?45:1;if(Object.keys(W).length)draw();clearTimeout(eye);peek();clearTimeout(again);if(n&&!document.hidden&&!C.bad)again=setTimeout(feed,15000)} // 没传完的 15 秒后再试
-let nth=0;
+const got1=id=>{if(!F[id]||mine(id)||snap&&snap.some(x=>x.id===id))return false;const[j,n]=F[id].s.split('+');return(!W[id].jpg||W[id].jpg===j)&&(!W[id].json||W[id].json===n)};
+let again=0;function watch(){const n=todo().length;left=Object.keys(W).some(id=>!mine(id))?45:1;if(Object.keys(W).length)draw();clearTimeout(eye);peek();clearTimeout(again);if((n||bin.length)&&!document.hidden&&!C.bad)again=setTimeout(feed,15000)} // 没传完的 15 秒后再试
+let nth=0,kept=false;
 async function peek(){if(!C.t)return;const me=++nth,r=await gh(C.t,'food.json','GET',null,{Accept:'application/vnd.github.raw+json',...(ftag?{'If-None-Match':ftag}:{})});
   if(me!==nth)return; // 后面又问过一次了，这个是旧的，晚回来也不能用
-  const old=left;if(r.s===200&&r.j){F=cleanF(r.j.e);G=cleanG(r.j.g);ftag=r.tag;keep('light-body-food',{e:F,g:G});}
-  const m=Object.keys(W).length;for(const id in W)if(got1(id))delete W[id];const ch=m!==Object.keys(W).length;if(ch)keep('light-body-wait',W);
+  const old=left;if(r.s===200&&r.j){F=cleanF(r.j.e);G=cleanG(r.j.g);kept=keep('light-body-food',{e:F,g:G});ftag=kept?r.tag:''}
+  const m=Object.keys(W).length;if(kept)for(const id in W)if(got1(id))delete W[id];const ch=m!==Object.keys(W).length;if(ch)keep('light-body-wait',W);
   left=Object.keys(W).length?left-1:0;if(r.s===200||ch||(old>0&&left<=0))draw();if(left>0&&!document.hidden){clearTimeout(eye);eye=setTimeout(peek,3000)}}
 function food(){
   const L=live(),M=meals(L,G,cur),t=eaten(L,G,cur),r1=n=>Math.round(n),need=Math.max(0,r1(EAT.p[0]-t.p)),pics=[],
-    redo=m=>!m.ok||m.ids.some(i=>W[i]&&(W[i].j||W[i].u!==undefined)),todo=M.filter(redo).length; // 只改了哪顿的不用重估
-  document.body.classList.toggle('past',cur<today);$('#snap small').textContent=cur===today&&t.n?(todo?'今天约 ':'今天 ')+r1(t.k)+' 千卡':'';
-  const card=(c,key,m)=>{const r=m&&m.r,P=m?m.ids.filter(i=>L[i].j):[],wait=m&&redo(m),near=m?[...m.ids,...(r?r.a:[])]:[],open=r&&fopen===key, // near 带上刚删的，它们也要传
-      st=near.some(mine)&&!near.some(i=>bin.includes(i))?(C.bad?'云端钥匙用不了了，先存在手机里':sending?'正在上传…':'还没传上去，有网会自动传'):!wait?'':left>0?(r?'正在重新估，先显示上次的数':'正在估，约 20 秒，可以先关掉'):near.some(i=>bin.includes(i))?'马上重新估，先显示上次的数':'还没估出来，电脑开着时会自动补上',
+    wait=t.w;
+  document.body.classList.toggle('past',cur<today);$('#snap small').textContent=cur===today&&t.n?(wait?'今天约 ':'今天 ')+r1(t.k)+' 千卡':'';
+  const card=(c,key,m)=>{const r=m&&m.r,P=m?m.ids.filter(i=>L[i].j):[],redo=m&&!m.ok,near=m?[...m.ids,...(r?r.a:[])]:[],open=r&&fopen===key, // near 带上刚删的，它们也要传；还能撤回的那几条本来就先不传
+      st=near.some(i=>mine(i)&&!(snap&&snap.some(x=>x.id===i)))?(C.bad?'云端钥匙用不了了，先存在手机里':sending?'正在上传…':'还没传上去，有网会自动传'):!redo?'':snap?(r?'马上重新估，先显示上次的数':'马上就估'):left>0?(r?'正在重新估，先显示上次的数':'正在估，约半分钟，可以先关掉'):'还没估出来，电脑开着时会自动补上',
       words=m?m.ids.map(i=>L[i].u).filter(Boolean).join('；'):'',name=r?r.i.map(x=>esc(x[0])).join('、')||'没看出是什么':esc(words);pics.push(...P);
-    return`<div class="food${wait?' wait':''}" data-c="${c}"><div class="top">${m?`<button data-fm="${key}" aria-expanded="${moving===key}" aria-label="${SLOT[c]}，点一下改成别的餐">${SLOT[c]}</button>`:`<button disabled>${SLOT[c]}</button>`}<span>${r?`<b class="num">${r1(r.k)}</b> 千卡`:''}</span></div>${
+    return`<div class="food${redo?' wait':''}" data-c="${c}"><div class="top">${m?`<button data-fm="${key}" aria-expanded="${moving===key}" aria-label="${SLOT[c]}，点一下改成别的餐">${SLOT[c]}</button>`:`<button disabled>${SLOT[c]}</button>`}<span>${r?`<b class="num">${r1(r.k)}</b> 千卡`:''}</span></div>${
       m&&moving===key?`<div class="mv">${Object.keys(SLOT).filter(x=>x!==c).map(x=>`<button data-to="${x}">${has(x)?'并到':''}${SLOT[x]}</button>`).join('')}</div>`:''}${
       r?`<button class="what" data-fo="${key}" aria-expanded="${!!open}"><span>${name}</span><small>${open?'收起':'明细'}</small></button>`:name?`<p>${name}</p>`:''}${
       open?'<ul>'+r.i.map(x=>`<li><span>${esc(x[0])} ${r1(x[1])} g</span><span>${r1(x[2])} 千卡 · 蛋白质 ${r1(x[3])} g</span></li>`).join('')+'</ul>'+(words?`<p>你写的：${esc(words)}</p>`:''):''}${
       st?`<p class="st">${st}</p>`:r&&r.t?`<p>${esc(r.t)}</p>`:''}${
-      P.length?'<div class="pics">'+P.map(i=>`<span class="pic"><button data-big="${i}" aria-label="看大图">${T[i]?`<img src="${T[i]}" alt="">`:'照片'}</button><button class="x" data-f1="${i}" aria-label="删掉这张照片"><i>×</i></button></span>`).join('')+'</div>':''}<div class="do"><button data-fp="${c}">${P.length?'再加照片':'加照片'}</button><button data-fe="${key}">${m?'写一句':'打字写'}</button>${m?`<button data-fd="${key}">删整顿</button>`:'<button data-fx="1">不记了</button>'}</div></div>`},
+      P.length?'<div class="pics">'+P.map(i=>`<span class="pic"><button data-big="${i}" aria-label="看大图">${T[i]?`<img src="${T[i]}" alt="">`:'照片'}</button><button class="x" data-f1="${i}" aria-label="删掉这张照片"><i>×</i></button></span>`).join('')+'</div>':''}<div class="do"><button data-fp="${c}">${P.length?'再加照片':'加照片'}</button><button data-fe="${key}">${words?'改说明':m?'写一句':'打字写'}</button>${m?`<button data-fd="${key}">删整顿</button>`:'<button data-fx="1">不记了</button>'}</div></div>`},
     has=c=>M.find(m=>m.c===c),none=Object.keys(SLOT).filter(c=>!has(c)&&c!==blank);
-  $('#eat').innerHTML='<h2>吃的</h2><p>'+(todo?`${t.n?`约 <b>${r1(t.k)}</b> 千卡，`:''}${todo} 顿还在估`:t.n?`<b>${r1(t.k)}</b> 千卡，蛋白质 <b>${r1(t.p)}</b> g。${t.k>EAT.k[1]?'超了约 '+r1(t.k-EAT.k[1])+' 千卡':t.k>=EAT.k[0]?'热量正好':(cur<today?'比目标少约 ':'还能吃约 ')+r1(EAT.k[0]-t.k)+' 千卡'}${need?'，蛋白质还差约 '+need+' g':'，蛋白质够了'}`:`目标 ${EAT.k.join('～')} 千卡，蛋白质 ${EAT.p.join('～')} g`)+'</p>'+
+  $('#eat').innerHTML='<h2>吃的</h2><p>'+(wait?`${t.n?`约 <b>${r1(t.k)}</b> 千卡，`:''}${wait} 顿还在估`:t.n?`<b>${r1(t.k)}</b> 千卡，蛋白质 <b>${r1(t.p)}</b> g。${t.k>EAT.k[1]?'超了约 '+r1(t.k-EAT.k[1])+' 千卡':t.k>=EAT.k[0]?'热量正好':(cur<today?'比目标少约 ':'还能吃约 ')+r1(EAT.k[0]-t.k)+' 千卡'}${need?'，蛋白质还差约 '+need+' g':'，蛋白质够了'}`:`目标 ${EAT.k.join('～')} 千卡，蛋白质 ${EAT.p.join('～')} g`)+'</p>'+
     Object.keys(SLOT).filter(c=>has(c)||c===blank).map(c=>card(c,cur+'_'+c,has(c))).join('')+(none.length?'<div id="more">'+none.map(c=>`<button data-fn="${c}">＋${SLOT[c]}</button>`).join('')+'</div>':'');
   minis(pics);
   const Y=S.body||{},y=Y[cur]||{};for(const[s,f]of[['#kg','w'],['#cm','c']]){const e=$(s),last=Object.keys(Y).filter(d=>d<cur&&Y[d][f]).sort().at(-1);if(document.activeElement!==e)e.value=y[f]||'';e.placeholder=last?Y[last][f]:'—'}
   const w=weekly(S,L,G,cur,today),n=(x,d=1)=>x.toFixed(d),dif=(a,b,u)=>{const d=Math.round((a-b)*10)/10;return a&&b?d?`，比上${u} ${d>0?'+':'−'}${n(Math.abs(d))}`:`，和上${u}一样`:''},md=k=>day(k).getMonth()+1+' 月 '+day(k).getDate()+' 日';
   $('#wk summary').textContent=(w.to<today?'那周':'本周')+'小结';
-  $('#wk div').innerHTML=`<dl><dt>日期</dt><dd>${md(w.from)}到 ${md(w.to)}</dd><dt>训练</dt><dd>${w.plan?`该练 ${w.plan} 次，练了 ${w.did} 次`:'还没到训练日'}</dd><dt>吃的</dt><dd>${w.eat?`平均每天 ${w.k} 千卡，蛋白质 ${w.p} g（按记全的 ${w.eat} 天算${w.part?`，${w.part} 天没记全没算`:''}）`:w.part?w.part+' 天有记录，但都没记全':'还没记'}</dd><dt>体重</dt><dd>${w.w?`平均 ${n(w.w)} 公斤${dif(w.w,w.w1,'周')}`:'这周称两次以上才算平均'}</dd><dt>腰围</dt><dd>${w.c?`${n(w.c)} 厘米${dif(w.c,w.c0,'次')}`:'这周还没量'}</dd></dl>${w.tip.map(t=>`<p>${t}</p>`).join('')}`}
+  $('#wk div').innerHTML=`<dl><dt>日期</dt><dd>${md(w.from)}到 ${md(w.to)}</dd><dt>训练</dt><dd>${w.plan?`该练 ${w.plan} 次，练了 ${w.did} 次`:'还没到训练日'}</dd><dt>吃的</dt><dd>${w.eat?`平均每天 ${w.k} 千卡，蛋白质 ${w.p} g（按记全的 ${w.eat} 天算${w.part?`，${w.part} 天没记全没算`:''}${w.wait?`，${w.wait} 天还在估没算`:''}）`:w.wait?w.wait+' 天还在估':w.part?w.part+' 天有记录，但都没记全':'还没记'}</dd><dt>体重</dt><dd>${w.w?`平均 ${n(w.w)} 公斤${dif(w.w,w.w1,'周')}`:'这周称两次以上才算平均'}</dd><dt>腰围</dt><dd>${w.c?`${n(w.c)} 厘米${dif(w.c,w.c0,'次')}`:'这周还没量'}</dd></dl>${w.tip.map(t=>`<p>${t}</p>`).join('')}`}
 function weigh(s,f,ok,msg){const v=$(s).value.trim().replace(/[，。,]/g,'.'),x=/^\d+(\.\d*)?$/.test(v)?Math.round(+v*10)/10:NaN,y={...(S.body||{})[cur]};if(v===String(y[f]||''))return;
   if(v&&!ok(x)){$(s).value=y[f]||'';if(!document.hidden)alert(msg);return}if(v)y[f]=x;else delete y[f];S.body={...S.body};if(Object.keys(y).length)S.body[cur]=y;else delete S.body[cur];if(!Object.keys(S.body).length)delete S.body;save();draw();sync(2000)}
 const WC=[['#kg','w',okW,'没存：体重要填 30 到 250 之间的数字'],['#cm','c',okC,'没存：腰围要填 40 到 200 之间的数字']];for(const a of WC)$(a[0]).addEventListener('change',()=>weigh(...a));
@@ -513,12 +542,12 @@ if(day(today).getDay()===0)$('#wk').open=true;
 $('#kbox').addEventListener('close',()=>$('#kbox input').value='');
 /* 新版本在后台下载好以后，下次切回来时换上，用着的时候不会突然刷新 */
 let reg=null,swap=false;
-document.addEventListener('visibilitychange',()=>{if(document.hidden){for(const a of WC)if(document.activeElement===$(a[0]))weigh(...a);if(bin.length){toast();wipe()}if(timer)sync(0);return} // 填完体重直接锁屏，也要存上
-  sync(500);asked.clear();feed();const n=bjDay();if(n!==today){today=cur=n;blank=moving='';if(mon)mon=n.slice(0,7);draw()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){for(const a of WC)if(document.activeElement===$(a[0]))weigh(...a);settle();if(timer)sync(0);return} // 填完体重直接锁屏，也要存上
+  sync(500);asked.clear();const n=bjDay();if(n!==today){today=cur=n;blank=moving='';if(mon)mon=n.slice(0,7);draw()}else if(cur<=today)food();feed();
   if(picking){clearTimeout(pt);pt=setTimeout(()=>picking=busy,5000);return} // 刚拍完照回来，这时换新版会把照片弄丢；有时系统不通知“取消了”，5 秒后自己放开
   if(reg&&reg.waiting){swap=true;return reg.waiting.postMessage('SKIP')}if(reg)reg.update().catch(()=>{})});
 if(navigator.standalone===false)$('#add').style.display='block';
-draw();say();sync(1000);wipe();feed();addEventListener('online',()=>{sync(500);asked.clear();feed()});
+draw();say();sync(1000);wipe();feed();addEventListener('online',()=>{sync(500);asked.clear();if(cur<=today)food();feed()});
 /* 身体下载完再装离线缓存，两边用同一份，不下两遍 */
 function offline(){if(!reg&&'serviceWorker'in navigator){navigator.serviceWorker.addEventListener('controllerchange',()=>{if(swap)location.reload()});navigator.serviceWorker.register('sw.js').then(r=>reg=r).catch(()=>{});navigator.serviceWorker.ready.then(()=>{off='断网也能打开。';say()})}}
 if(navigator.serviceWorker&&navigator.serviceWorker.controller)offline(); // 已经装过缓存的，身体下没下来都要能更新
