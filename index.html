@@ -32,13 +32,17 @@ main{padding:14px 16px calc(env(safe-area-inset-bottom) + 108px)}h1{font-size:25
 #sync{text-align:center;color:var(--sub);font-size:13px;margin:16px 0 0}#keep{display:flex;justify-content:center;gap:4px;margin:6px 0 18px}#keep button{color:var(--sub);font-size:14px;padding:10px 14px;text-decoration:underline;text-underline-offset:3px}dialog{margin:calc(env(safe-area-inset-top) + 16px + var(--up,0px)) auto auto;width:calc(100% - 40px);max-width:480px;border:0;border-radius:18px;padding:18px;background:var(--card);color:var(--ink)}dialog::backdrop{background:#0009}dialog p{margin:0 0 10px;font-weight:600}dialog textarea,dialog input{width:100%;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;resize:none;-webkit-user-select:text;user-select:text}dialog div{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}dialog button{padding:11px 20px;border-radius:14px}#yes,#kyes,#nyes{background:var(--hot);color:#2a1508;font-weight:700}
 #src{text-align:center;color:var(--sub);font-size:12px;margin:0}#src a{color:inherit}
 #bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(env(safe-area-inset-bottom) + 12px);background:linear-gradient(#1a222900,#1a2229 32%);pointer-events:none}
-#bar>div{display:flex;gap:10px;max-width:528px;margin:0 auto}#snap{pointer-events:auto;flex:none;background:var(--ink);color:#1a2229;font-weight:700;font-size:18px;border-radius:18px;padding:15px 20px}#snap:active{transform:scale(.98)}
+#bar>div{display:flex;gap:10px;max-width:528px;margin:0 auto}#snap{pointer-events:auto;flex:none;background:var(--ink);color:#1a2229;font-weight:700;font-size:18px;line-height:1.2;border-radius:18px;padding:0 20px;text-align:center}#snap small{display:block;font-size:12px;font-weight:600;opacity:.7}#snap small:empty{display:none}#snap:active{transform:scale(.98)}
 #all{pointer-events:auto;flex:1;text-align:center;background:var(--hot);color:#2a1508;font-weight:700;font-size:18px;border-radius:18px;padding:15px}#all:active{transform:scale(.98)}#all:disabled{background:var(--card);color:var(--gold)}#all.back{background:var(--card);color:var(--ink)}.tick:disabled i{border-style:dotted}
 h2{font-size:20px;margin:26px 0 2px}#eat>p{margin:0 0 10px;color:var(--sub);font-size:15px}#eat>p b{color:var(--ink)}
-.food{background:var(--card);border-radius:16px;margin-bottom:8px;overflow:hidden}.food>button{display:grid;grid-template-columns:1fr auto;gap:2px 12px;width:100%;padding:12px 16px;min-height:62px;align-items:center}.food b{font-weight:600}.food small{color:var(--sub);font-size:14px}.food .r{text-align:right}
-.food ul{list-style:none;margin:0;padding:0 16px 4px;font-size:15px}.food li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid var(--line)}.food li span:last-child{color:var(--sub);text-align:right}.food>p{margin:0;padding:6px 16px;color:var(--sub);font-size:14px}.food .do{display:flex;gap:4px;padding:0 6px 8px}.do button,#more button{padding:9px 10px;font-size:15px;color:var(--sub);text-decoration:underline;text-underline-offset:3px}#more{display:flex;gap:8px;margin-left:-10px}
+.food{background:var(--card);border-radius:18px;margin-bottom:10px;padding:4px 16px 6px}.food .top{display:flex;align-items:center;justify-content:space-between;margin:0 -10px}.food .top button{padding:11px 10px;font-weight:700;font-size:17px}.food .top button::after,.what::after{content:'';display:inline-block;width:7px;height:7px;margin:0 0 3px 8px;border:solid var(--sub);border-width:0 2px 2px 0;transform:rotate(45deg)}.food .top [aria-expanded=true]::after,.what[aria-expanded=true]::after{transform:rotate(225deg);margin-bottom:-1px}.food .top button:disabled::after{display:none}.food .top>span{padding-right:10px;color:var(--sub);font-size:15px}.food .top b{font-size:20px;color:var(--ink)}.wait .top b{opacity:.45}
+.mv{display:flex;gap:8px;margin:0 0 10px;align-items:center;font-size:15px;color:var(--sub)}.mv button{background:var(--bg);border-radius:20px;padding:10px 15px;color:var(--ink)}.what{display:block;width:100%;text-align:left;padding:2px 0 6px}.food p{margin:0 0 8px;color:var(--sub);font-size:14px}.food .st{color:var(--gold)}
+.pics{display:flex;flex-wrap:wrap;gap:10px;margin:2px 0 8px}.pic{position:relative;width:76px;height:76px;border-radius:12px;background:var(--bg);display:grid;place-items:center;color:var(--sub);font-size:13px}.pic img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block}.pic button{position:absolute;top:-8px;right:-8px;width:44px;height:44px;display:grid;place-items:start end;padding:4px}.pic button i{width:26px;height:26px;border-radius:50%;background:#0c1115d9;border:1px solid #ffffff55;color:#fff;font:600 16px/23px system-ui;text-align:center}
+.food ul{list-style:none;margin:0 0 6px;padding:0;font-size:15px}.food li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid var(--line)}.food li span:last-child{color:var(--sub);text-align:right}.food .do{display:flex;margin:0 -10px;border-top:1px solid var(--line)}.do button{padding:12px 10px;font-size:15px;color:var(--ink)}.do button:last-child{margin-left:auto;color:#ff9d8f}
+#more{display:flex;flex-wrap:wrap;gap:8px}#more button{padding:10px 14px;font-size:15px;color:var(--sub);border:1px dashed #4a5a65;border-radius:20px}
+#undo{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 86px);max-width:528px;margin:0 auto;display:none;align-items:center;justify-content:space-between;background:var(--ink);color:#1a2229;border-radius:14px;padding:4px 6px 4px 16px;font-size:16px;box-shadow:0 6px 24px #0008}#undo.on{display:flex}#undo button{color:#a8420a;font-weight:700;padding:11px 14px}
 #bod{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}#bod label{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:16px;padding:10px 14px;font-size:15px;color:var(--sub)}#bod input{flex:1;min-width:0;width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;font-size:20px;text-align:right;padding:2px 0;border-radius:0}#bod input::placeholder{color:#66757f}
-#wk{margin-top:18px;background:var(--card);border-radius:16px;padding:2px 16px}#wk summary{padding:12px 0;font-weight:600;cursor:pointer}#wk dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 10px;font-size:15px}#wk dt{color:var(--sub)}#wk dd{margin:0}#wk p{margin:0 0 12px;color:var(--gold);font-size:15px}.fut #eat,.fut #bod,.fut #wk,.fut #snap{display:none}
+#wk{margin-top:18px;background:var(--card);border-radius:16px;padding:2px 16px}#wk summary{padding:12px 0;font-weight:600;cursor:pointer}#wk dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 10px;font-size:15px}#wk dt{color:var(--sub)}#wk dd{margin:0}#wk p{margin:0 0 12px;color:var(--gold);font-size:15px}.fut #eat,.fut #bod,.fut #wk,.fut #snap,.past #snap{display:none}
 #add{display:none;background:var(--card);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:15px}
 @media(prefers-reduced-motion:reduce){#gain.on{animation-name:show}@keyframes show{0%,80%{opacity:1}100%{opacity:0}}}
 </style></head><body>
@@ -49,8 +53,9 @@ h2{font-size:20px;margin:26px 0 2px}#eat>p{margin:0 0 10px;color:var(--sub);font
 <dialog id="box"><p>把之前复制的备份粘贴到这里</p><textarea rows="5" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="备份内容"></textarea><div><button id="no">取消</button><button id="yes">恢复</button></div></dialog>
 <dialog id="kbox"><p>把云端钥匙填在这里</p><input type="text" style="-webkit-text-security:disc" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="云端钥匙"><div><button id="kno">取消</button><button id="kyes">连上</button></div></dialog>
 <dialog id="nbox"><p></p><textarea rows="3" autocomplete="off"></textarea><div><button id="nno">取消</button><button id="nyes">好了</button></div></dialog>
-<input type="file" id="cam" accept="image/*" capture="environment" hidden><input type="file" id="pic" accept="image/*" hidden>
-<div id="bar"><div><button id="all"></button><button id="snap">拍吃的</button></div></div>
+<div id="undo" role="status"><span></span><button id="undob">撤回</button></div>
+<input type="file" id="cam" accept="image/*" capture="environment" hidden><input type="file" id="pic" accept="image/*" multiple hidden>
+<div id="bar"><div><button id="all"></button><button id="snap">拍吃的<small></small></button></div></div>
 <script>// region 分区；layer 1 表层 2 中层 3 深层；v 看哪面 f 前 b 后 s 侧；one 只聚焦一侧；main 大块、值得专门练
 const REGIONS=[['neck','头颈'],['shoulder','肩'],['chest','胸'],['back','背'],['arm','上臂'],['forearm','前臂和手'],['core','腰腹'],['hip','臀和髋'],['thigh','大腿'],['leg','小腿和脚']];
 const UNITS=[
@@ -283,17 +288,26 @@ function merge(a,b){
   for(const k in b.days){const q=b.days[k],h=d[k]||{e:[],s:q.s},m=q.e.filter(i=>!h.e.includes(i));if(m.length||(!d[k]&&q.s)){d[k]={e:[...h.e,...m],s:h.s};ch=true;if(m.length)n++}}
   for(const k in b.body){const x={...b.body[k],...y[k]};if(Object.keys(x).length>Object.keys(y[k]||{}).length){y[k]=x;ch=true}}
   return{S:{v:1,days:d,...(Object.keys(y).length?{body:y}:{})},n,ch}}
-/* 吃的：F 是 {编号:{k 千卡,p 蛋白质,i 每样,t 说明}}，编号开头就是北京日期 */
-const EAT={k:[2000,2100],p:[110,150]};
+/* 吃的：一天里每顿（早饭、午饭、晚饭、加餐）只有一份，同一顿的照片和说明都算在一起。
+   F 是每张照片、每句话 {编号:{s 文件版本,j 有照片,u 说明,m 改到哪顿,del}}，编号开头是北京日期；
+   G 是每一顿估好的结果 {'2027-01-04_d':{a 用了哪几个编号,i 每样,k 千卡,p 蛋白质,t 最没把握的地方}} */
+const EAT={k:[2000,2100],p:[110,150]},SLOT={e:'早饭',n:'午饭',d:'晚饭',s:'加餐'},num=x=>typeof x==='number'&&isFinite(x)?x:0,ID=/^20\d\d-\d\d-\d\d_\d{6}_[a-z0-9]{2}$/;
 /* 电脑写回来的结果：只收看得懂的 */
-function cleanF(e){const o={},n=x=>typeof x==='number'&&isFinite(x)?x:0;for(const id in e||{}){const x=e[id];if(!/^20\d\d-\d\d-\d\d_\d{6}_[a-z0-9]{2}$/.test(id)||!x)continue;
-  o[id]=x.del?{s:String(x.s),del:1,k:0,p:0}:{s:String(x.s),k:n(x.k),p:n(x.p),t:String(x.t||''),u:String(x.u||''),i:(Array.isArray(x.i)?x.i:[]).filter(Array.isArray).map(r=>[String(r[0]),n(r[1]),n(r[2]),n(r[3])])}}return o}
-const meal=id=>{if(id[18]==='b')return'补记';const h=+id.slice(11,13)+id.slice(13,15)/60;return h<10?'早饭':h<14.5?'午饭':h>=17&&h<21?'晚饭':'加餐'};
-function eaten(F,k){const o={k:0,p:0,n:0};for(const id in F)if(id.startsWith(k)){o.k+=F[id].k;o.p+=F[id].p;o.n++}return o}
+function cleanF(e){const o={};for(const id in e||{}){const x=e[id];if(!ID.test(id)||!x)continue;o[id]=x.del?{s:String(x.s),del:1}:{s:String(x.s),j:x.j?1:0,u:String(x.u||''),m:SLOT[x.m]?x.m:''}}return o}
+function cleanG(g){const o={};for(const k in g||{}){const x=g[k];if(!/^20\d\d-\d\d-\d\d_[ends]$/.test(k)||!x)continue;
+  o[k]={a:(Array.isArray(x.a)?x.a:[]).map(String),k:num(x.k),p:num(x.p),t:String(x.t||''),i:(Array.isArray(x.i)?x.i:[]).filter(Array.isArray).map(r=>[String(r[0]),num(r[1]),num(r[2]),num(r[3])])}}return o}
+/* 记在哪顿，和电脑 food.py 的 slot() 一样：改过的听改的；编号末段第一个字母就是餐别；老编号 a 按钟点算 */
+const slot=(id,m)=>{if(SLOT[m])return m;const c=id[18];if(c!=='a')return SLOT[c]?c:'s';const h=+id.slice(11,13)+id.slice(13,15)/60;return h>=4&&h<10?'e':h>=10&&h<14.5?'n':h>=17&&h<21?'d':'s'};
+/* 那天的每一顿：r 是结果（没有就是还没估），ok 是结果用的正好是现在这几张 */
+function meals(F,G,k){const o={},D=Object.keys(G).filter(x=>x.startsWith(k)).map(x=>G[x]);
+  for(const id of Object.keys(F).sort())if(id.startsWith(k)&&!F[id].del&&(F[id].j||F[id].u)){const c=slot(id,F[id].m);(o[c]=o[c]||[]).push(id)}
+  return Object.keys(SLOT).filter(c=>o[c]).map(c=>{const ids=o[c],hit=D.find(r=>r.a.length===ids.length&&ids.every(i=>r.a.includes(i))),old=G[k+'_'+c]; // 整顿挪到别的餐时，结果还记在原来那顿名下，照样认得出
+    return{c,key:k+'_'+c,ids,ok:!!hit,r:hit||(old&&old.a.some(i=>ids.includes(i))?old:null)}})}
+function eaten(F,G,k){const o={k:0,p:0,n:0};for(const{r}of meals(F,G,k))if(r){o.k+=r.k;o.p+=r.p;o.n++}return o}
 /* 每周小结，规则照健身计划的“周日复盘”。一天不到 1200 千卡算没记全，不参与平均 */
-function weekly(S,F,k,today){
+function weekly(S,F,G,k,today){
   const m=add(k,-((day(k).getDay()+6)%7)),wk=n=>[0,1,2,3,4,5,6].map(i=>add(m,n*7+i)),avg=a=>a.reduce((x,y)=>x+y,0)/a.length,B=S.body||{};
-  const tr=wk(0).filter(d=>d<=today&&trainDay(d)),eat=wk(0).map(d=>eaten(F,d)).filter(x=>x.n),full=eat.filter(x=>x.k>=1200);
+  const tr=wk(0).filter(d=>d<=today&&trainDay(d)),eat=wk(0).map(d=>eaten(F,G,d)).filter(x=>x.n),full=eat.filter(x=>x.k>=1200);
   const W=n=>{const a=wk(n).map(d=>B[d]&&B[d].w).filter(Boolean);return a.length>1?avg(a):0},w=[W(0),W(-1),W(-2)];
   const cs=Object.keys(B).filter(d=>B[d].c&&d<=wk(0)[6]).sort(),c=cs.length&&cs.at(-1)>=m?B[cs.at(-1)].c:0,c0=c&&cs.length>1?B[cs.at(-2)].c:0;
   const r={from:m,to:wk(0)[6],plan:tr.length,did:tr.filter(d=>done(S,d)).length,eat:full.length,part:eat.length-full.length,k:full.length?Math.round(avg(full.map(x=>x.k))):0,p:full.length?Math.round(avg(full.map(x=>x.p))):0,w:w[0],w1:w[1],c,c0,tip:[]};
@@ -355,7 +369,7 @@ function gain(ids){if(mon)return; // 日历开着时身体没显示
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||b.disabled)return;const r=rec(cur);
   if(b.dataset.x){const id=b.dataset.x,on=r.e.includes(id);put(cur,{...r,e:on?r.e.filter(i=>i!==id):[...r.e,id]});if(!on)gain([id])}
   else if(b.dataset.h){open=open===b.dataset.h?null:b.dataset.h;draw()}
-  else if(b.dataset.k){cur=b.dataset.k;open=null;draw()}
+  else if(b.dataset.k){cur=b.dataset.k;open=null;blank=moving='';draw()}
   else if(b.id==='calbtn'){mon=cur.slice(0,7);$('#gain').classList.remove('on');draw();scrollTo(0,0)}
   else if(b.id==='shut'){mon='';cur=today;open=null;draw();scrollTo(0,0)}
   else if(b.id==='prev'||b.id==='next'){mon=addMon(mon,b.id==='prev'?-1:1);draw()}
@@ -369,14 +383,19 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
   else if(b.id==='cloud'){$('#kbox p').textContent=C.t?'已经连着云端。要换钥匙就填新的':'把云端钥匙填在这里';$('#kbox input').value='';$('#kbox').showModal()}
   else if(b.id==='kno')$('#kbox').close();
   else if(b.id==='kyes'){const t=$('#kbox input').value.trim();$('#kbox').close();if(!t)return sync(0);if(!/^github_pat_\w{30,}$/.test(t))return say('这不是云端钥匙，开头应该是 github_pat_');link(t)}
-  else if(['snap','pick','word'].includes(b.id)&&!C.t)alert('要先连上云端才能估热量。点最下面的“云端备份”填钥匙。');
-  else if(b.id==='snap'||b.id==='pick'){clearTimeout(pt);picking=true;$(b.id==='snap'?'#cam':'#pic').click()}
-  else if(b.id==='word')ask('','吃了什么，写清楚分量，比如：一碗牛肉面、一个卤蛋');
-  else if(b.dataset.f){fopen=fopen===b.dataset.f?'':b.dataset.f;draw()}
-  else if(b.dataset.fe)ask(b.dataset.fe,'哪里不对，写一句，比如：饭只吃了一半');
-  else if(b.dataset.fd){if(confirm('删掉这一条？'))drop(b.dataset.fd)}
+  else if((b.id==='snap'||b.dataset.fp||b.dataset.fe)&&!C.t)alert('要先连上云端才能估热量。点最下面的“云端备份”填钥匙。');
+  else if(b.id==='snap'||b.dataset.fp){clearTimeout(pt);picking=true;aim=b.dataset.fp||'';$(aim?'#pic':'#cam').click()}
+  else if(b.dataset.fe)ask(b.dataset.fe);
+  else if(b.dataset.fo){fopen=fopen===b.dataset.fo?'':b.dataset.fo;draw()}
+  else if(b.dataset.fm){moving=moving===b.dataset.fm?'':b.dataset.fm;draw()}
+  else if(b.dataset.to){const m=meal(moving);moving='';if(m)for(const id of m.ids)patch(id,{m:b.dataset.to});blank='';draw();show(b.dataset.to)}
+  else if(b.dataset.fn){blank=b.dataset.fn;draw();show(blank)}
+  else if(b.dataset.fx){blank='';draw()}
+  else if(b.dataset.fd){const m=meal(b.dataset.fd);if(m)drop(m.ids,SLOT[m.c])}
+  else if(b.dataset.f1)drop([b.dataset.f1],'这张照片');
+  else if(b.id==='undob'){const f=undo;toast();if(f)f()}
   else if(b.id==='nno')$('#nbox').close();
-  else if(b.id==='nyes'){const n=$('#nbox textarea').value.trim();$('#nbox').close();if(n)word(nid,n)}
+  else if(b.id==='nyes'){const n=$('#nbox textarea').value.trim();$('#nbox').close();word(nid,n)}
   else if(b.id==='turn'&&B)B.face(turned?'f':'b')});
 function facing(back){turned=back;$('#turn').textContent=back?'看正面':'看背面'}
 function info(u){const c=$('#chip');if(!u){c.style.display='none';return}const x=xp(S,X)[u]||0,l=level(x),need=n=>-300*Math.log(1-n/10),lo=l>1?need(l-1):0,hi=l<10?need(Math.max(1,l)):x;
@@ -398,26 +417,44 @@ function sync(wait){if(!C.t)return;clearTimeout(timer);const go=()=>{timer=0;run
 function link(t){linking++;tip=0;say();run(async()=>{const c={t,sha:'',sent:'',tried:'',bad:0};got=0;const r=await up(c).finally(()=>linking--);if(r!=='ok')return say(r==='bad'?'这把钥匙用不了，没有换上':'连不上云端，等会儿再试');C=c;keepC();feed();say(got?'连上云端了，补回 '+got+' 天打卡':'连上云端了，以后打卡自动存一份')})}
 /* ---- 吃的 ----
    照片和说明先存进手机的待传队列，再传到 food/；电脑估好写回 food.json。
-   F 是估好的，W 是手机上刚加、刚改、刚删还在等结果的：传上去后记下文件编号 jpg、json，结果里的编号对上了才算等到 */
+   F、G 是电脑写回来的（见 logic.js），W 是手机上刚加、刚改、刚删还在等结果的：传上去后记下文件编号 jpg、json，结果里的编号对上了才算等到。
+   T 是小图，只存在手机里；aim 是照片要记到哪顿，空着就按现在的钟点；blank 是点了“＋早饭”还没内容的空卡片 */
 const UP='light-body-up:',ups=()=>Object.keys(localStorage).filter(k=>k.startsWith(UP)).sort(),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
-let F=cleanF(load('light-body-food',{}).e),W=load('light-body-wait',{}),ftag='',picking=false,pt=0,fopen='',nid='',eye=0,left=0,sending=false;
-const keep=(k,v)=>{try{localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v));return true}catch(e){return false}},gone=id=>(W[id]&&W[id].del)||(F[id]&&F[id].del);
-const live=()=>Object.fromEntries(Object.entries(F).filter(([id])=>!gone(id)));
+let F=cleanF(load('light-body-food',{}).e),G=cleanG(load('light-body-food',{}).g),W=load('light-body-wait',{}),T=load('light-body-mini',{}),ftag='',picking=false,pt=0,aim='',fopen='',moving='',blank='',undo=null,ut=0,nid='',eye=0,left=0,sending=false;
+const keep=(k,v)=>{try{localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v));return true}catch(e){return false}};
+/* 手机上的改动盖在电脑写回来的上面 */
+const live=()=>{const o={...F};for(const id in W)o[id]={...F[id],...W[id]};return o},meal=key=>meals(live(),G,key.slice(0,10)).find(m=>m.key===key);
 const b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s)));
-/* 新的一条：今天的用现在的北京时间，补过去的标成 b */
-const newId=()=>cur+'_'+new Date(Date.now()+8*3600e3).toISOString().slice(11,19).replace(/:/g,'')+'_'+(cur===today?'a':'b')+'0123456789cdefghjkmnpqrstuvwxyz'[Math.floor(Math.random()*31)];
+/* 新的一条：末段第一个字母是餐别，a 是按现在的钟点算 */
+const newId=c=>{let id;do id=cur+'_'+new Date(Date.now()+8*3600e3).toISOString().slice(11,19).replace(/:/g,'')+'_'+(c||'a')+'0123456789cdefghjkmnpqrstuvwxyz'[Math.floor(Math.random()*31)];while(F[id]||W[id]);return id};
 function queue(id,ext,data,w){
-  if((ext==='jpg'&&ups().length>=10)||!keep(UP+'food/'+id+'.'+ext,data)){alert('没存上：手机里等着上传的太多了。连上网，等前面的传完再试。');return false}
+  const put=()=>keep(UP+'food/'+id+'.'+ext,data);if((ext==='jpg'&&ups().filter(k=>k.endsWith('jpg')).length>=10)||!(put()||(T={},keep('light-body-mini',T),put()))){ // 手机里放不下时，小图先让位
+    alert('没存上：手机里等着上传的太多了。连上网，等前面的传完再试。');return false}
   W[id]={...W[id],...w};delete W[id][ext];keep('light-body-wait',W);feed();draw();return true}
-async function photo(file){if(!file)return;const u=URL.createObjectURL(file);try{const m=new Image();m.src=u;await m.decode();if(!m.naturalWidth||!m.naturalHeight)throw 0;const z=Math.min(1,1024/Math.max(m.naturalWidth,m.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(m.naturalWidth*z);c.height=Math.round(m.naturalHeight*z);c.getContext('2d').drawImage(m,0,0,c.width,c.height);
-  const d=c.toDataURL('image/jpeg',.62).split(',')[1];c.width=c.height=0;if(!d)throw 0;queue(newId(),'jpg',d,{})}catch(e){alert('这张照片打不开，换一张试试')}finally{URL.revokeObjectURL(u)}}
-for(const s of['#cam','#pic']){const f=$(s);f.addEventListener('change',async()=>{const x=f.files[0];await photo(x);f.value='';picking=false});f.addEventListener('cancel',()=>picking=false)}
+/* 说明、改到哪顿、删没删都在这条的 json 里，每次写全 */
+function patch(id,p){const x={...F[id],...W[id],...p};return queue(id,'json',b64(JSON.stringify({...(x.u?{n:x.u}:{}),...(x.m?{m:x.m}:{}),...(x.del?{del:1}:{})})),p)}
+function shrink(m,w,h,q,cut){const c=document.createElement('canvas'),s=cut?Math.min(m.naturalWidth,m.naturalHeight):0;c.width=w;c.height=h;const g=c.getContext('2d');if(cut)g.drawImage(m,(m.naturalWidth-s)/2,(m.naturalHeight-s)/2,s,s,0,0,w,h);else g.drawImage(m,0,0,w,h);const d=c.toDataURL('image/jpeg',q);c.width=c.height=0;return d}
+function mini(id,m){T[id]=shrink(m,152,152,.6,true);for(const k of Object.keys(T).sort().slice(0,-30))delete T[k];keep('light-body-mini',T)} // 只留最近 30 张
+async function photo(file,c){const u=URL.createObjectURL(file);try{const m=new Image();m.src=u;await m.decode();if(!m.naturalWidth||!m.naturalHeight)throw 0;const z=Math.min(1,1024/Math.max(m.naturalWidth,m.naturalHeight)),d=shrink(m,Math.round(m.naturalWidth*z),Math.round(m.naturalHeight*z),.62).split(',')[1];if(!d)throw 0;
+  const id=newId(c);mini(id,m);return queue(id,'jpg',d,{j:1})&&slot(id)}catch(e){alert('这张照片打不开，换一张试试')}finally{URL.revokeObjectURL(u)}}
+for(const s of['#cam','#pic']){const f=$(s);f.addEventListener('change',async()=>{const l=[...f.files],c=aim;let to='';for(const x of l){const r=await photo(x,c);if(r===false)break;to=r||to}f.value='';picking=false;if(to){blank='';draw();show(to)}});f.addEventListener('cancel',()=>picking=false)}
+/* 滑到那一顿 */
+const show=c=>{const e=$('.food[data-c="'+c+'"]');if(e)e.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+/* 没有小图的（以前拍的、重装过的）从云端取回来补上，一次一张，取不到就算了 */
+const asked=new Set();let fetching=false;
+async function minis(ids){if(fetching||!C.t)return;const id=ids.find(i=>!T[i]&&!asked.has(i)&&!mine(i));if(!id)return;asked.add(id);fetching=true;try{const r=await gh(C.t,'food/'+id+'.jpg','GET');if(r.s===200&&r.j&&r.j.content){const m=new Image();m.src='data:image/jpeg;base64,'+r.j.content.replace(/\s/g,'');await m.decode();mini(id,m)}}catch(e){}fetching=false;if(cur<=today)food()}
 /* 键盘出来时 iPhone 会把整页往上推，弹窗跟着往下挪同样多，免得钻到时间栏底下 */
 if(window.visualViewport)for(const e of['resize','scroll'])visualViewport.addEventListener(e,()=>document.documentElement.style.setProperty('--up',Math.max(0,visualViewport.offsetTop)+'px'));
-function ask(id,t){nid=id;$('#nbox p').textContent=t;$('#nbox textarea').value=said(id);$('#nbox').showModal()}
-const said=id=>(W[id]&&W[id].u)||(F[id]&&F[id].u)||'';
-const word=(id,n)=>(!id||n!==said(id))&&queue(id||newId(),'json',b64(JSON.stringify({n})),{u:n});
-function drop(id){fopen='';localStorage.removeItem(UP+'food/'+id+'.jpg');if(!F[id]&&W[id]&&!W[id].sent){localStorage.removeItem(UP+'food/'+id+'.json');delete W[id];keep('light-body-wait',W);return draw()}queue(id,'json',b64('{"del":1}'),{del:1})}
+/* 一顿的说明：那顿所有写过的话连在一起改；没照片没写过的就新建一条 */
+const said=key=>{const m=meal(key),L=live();return m?m.ids.map(i=>L[i].u).filter(Boolean).join('；'):''};
+function ask(key){nid=key;const m=meal(key);$('#nbox p').textContent=m?'哪里不对、漏了什么，写一句。比如：饭只吃了一半，还有一碗汤':SLOT[key[11]]+'吃了什么，写清楚分量。比如：一碗牛肉面、一个卤蛋';$('#nbox textarea').value=said(key);$('#nbox').showModal()}
+function word(key,n){if(n===said(key))return;const m=meal(key),L=live(),had=m?m.ids.filter(i=>L[i].u):[];
+  if(!had.length)patch(newId(key[11]),{u:n});else had.forEach((id,i)=>i||!n?patch(id,L[id].j?{u:''}:{del:1}):patch(id,{u:n}));blank='';draw();show(key[11])}
+/* 删掉不问，给 8 秒撤回。还没传的直接从手机里拿掉，传过的写个删除标记 */
+function toast(t,f){clearTimeout(ut);undo=f||null;$('#undo').classList.toggle('on',!!t);if(t){$('#undo span').textContent=t;ut=setTimeout(toast,8000)}}
+function drop(ids,name){const L=live(),bin=ids.map(id=>({id,x:L[id],jpg:localStorage.getItem(UP+'food/'+id+'.jpg')}));
+  for(const{id}of bin){localStorage.removeItem(UP+'food/'+id+'.jpg');if(!F[id]&&W[id]&&!W[id].sent){localStorage.removeItem(UP+'food/'+id+'.json');delete W[id];keep('light-body-wait',W)}else patch(id,{del:1})}
+  fopen=moving='';draw();toast('已删掉'+name,()=>{for(const{id,x,jpg}of bin){const old=F[id]||W[id];if(jpg)queue(id,'jpg',jpg,{j:1});if(old||!jpg||x.u||x.m)patch(id,{j:x.j,u:x.u||'',m:x.m||'',del:0})}draw()})}
 /* 把队列传完，再等电脑的结果 */
 function feed(){if(!C.t)return;sending=ups().length>0;run(async()=>{if(!sending&&ups().length){sending=true;draw()}for(const k of ups()){const path=k.slice(UP.length),id=path.slice(5,-path.split('.').pop().length-1),data=localStorage.getItem(k);let sha,ok=false;if(!data)continue;if(W[id]){W[id].sent=1;keep('light-body-wait',W)}
     for(let i=0;i<4&&!ok;i++){const p=await gh(C.t,path,'PUT',{message:'吃的',content:data,...(sha?{sha}:{})});if(p.s===200||p.s===201){ok=true;if(C.bad){C.bad=0;keepC()}if(W[id]&&p.j&&p.j.content&&localStorage.getItem(k)===data){W[id][path.split('.').pop()]=p.j.content.sha.slice(0,8);keep('light-body-wait',W)}}else if(p.s===401||p.s===403||p.s===404){C.bad=1;keepC();break}else if(p.s===409||p.s===422){const g=await gh(C.t,path,'GET');sha=g.s===200&&g.j?g.j.sha:undefined}else break}
@@ -428,17 +465,27 @@ const mine=id=>localStorage.getItem(UP+'food/'+id+'.jpg')||localStorage.getItem(
 const got1=id=>{if(!F[id]||mine(id))return false;const[j,n]=F[id].s.split('+');return(!W[id].jpg||W[id].jpg===j)&&(!W[id].json||W[id].json===n)};
 let again=0;function watch(){const n=ups().length;left=Object.keys(W).some(id=>!mine(id))?45:1;if(Object.keys(W).length)draw();clearTimeout(eye);peek();clearTimeout(again);if(n&&!document.hidden&&!C.bad)again=setTimeout(feed,15000)} // 没传完的 15 秒后再试
 async function peek(){if(!C.t)return;const r=await gh(C.t,'food.json','GET',null,{Accept:'application/vnd.github.raw+json',...(ftag?{'If-None-Match':ftag}:{})});
-  const old=left;if(r.s===200&&r.j){F=cleanF(r.j.e);ftag=r.tag;keep('light-body-food',{e:F});}
+  const old=left;if(r.s===200&&r.j){F=cleanF(r.j.e);G=cleanG(r.j.g);ftag=r.tag;keep('light-body-food',{e:F,g:G});}
   const m=Object.keys(W).length;for(const id in W)if(got1(id))delete W[id];const ch=m!==Object.keys(W).length;if(ch)keep('light-body-wait',W);
   left=Object.keys(W).length?left-1:0;if(r.s===200||ch||(old>0&&left<=0))draw();if(left>0&&!document.hidden){clearTimeout(eye);eye=setTimeout(peek,3000)}}
 function food(){
-  const ids=[...new Set([...Object.keys(F),...Object.keys(W)])].filter(id=>id.startsWith(cur)&&!gone(id)).sort((a,b)=>a<b?-1:1),L=live(),t=eaten(L,cur),r1=n=>Math.round(n),need=Math.max(0,r1(EAT.p[0]-t.p));
-  $('#eat').innerHTML='<h2>吃的</h2><p>'+(t.n?`<b>${r1(t.k)}</b> 千卡，蛋白质 <b>${r1(t.p)}</b> g。${t.k>EAT.k[1]?'超了约 '+r1(t.k-EAT.k[1])+' 千卡':t.k>=EAT.k[0]?'热量正好':(cur<today?'比目标少约 ':'还能吃约 ')+r1(EAT.k[0]-t.k)+' 千卡'}${need?'，蛋白质还差约 '+need+' g':'，蛋白质够了'}`:`目标 ${EAT.k.join('～')} 千卡，蛋白质 ${EAT.p.join('～')} g`)+'</p>'+ids.map(id=>{
-    const f=F[id],w=W[id],up=w&&mine(id),
-      st=!w?'':up?(C.bad?'云端钥匙用不了了，先存在手机里':sending?'正在上传…':'还没传上去，有网会自动传'):left>0?(f?'按你写的重新估…':'正在估，约 20 秒'):'还没估出来，电脑开着时会自动补上',h=meal(id)+(id[18]==='b'?'':' '+id.slice(11,13)+':'+id.slice(13,15));
-    return`<div class="food"><button data-f="${id}" aria-expanded="${fopen===id}"><span><b>${f?(f.i.map(x=>esc(x[0])).join('、')||'没看出是什么'):w.u?esc(w.u):'照片'}</b><br><small>${h}${st?'，'+st:''}</small></span><span class="r">${f?`<b class="num">${r1(f.k)}</b> 千卡<br><small>蛋白质 ${r1(f.p)} g</small>`:''}</span></button>${fopen===id?`${f?'<ul>'+f.i.map(x=>`<li><span>${esc(x[0])} ${r1(x[1])} g</span><span>${r1(x[2])} 千卡，蛋白质 ${r1(x[3])} g</span></li>`).join('')+'</ul>':''}${f&&f.u?`<p>你写的：${esc(f.u)}</p>`:''}${f&&f.t?`<p>${esc(f.t)}</p>`:''}<div class="do"><button data-fe="${id}">不对，改一下</button><button data-fd="${id}">删掉</button></div>`:''}</div>`}).join('')+'<div id="more"><button id="pick">从相册选</button><button id="word">不拍照，打字记</button></div>';
+  const L=live(),M=meals(L,G,cur),t=eaten(L,G,cur),r1=n=>Math.round(n),need=Math.max(0,r1(EAT.p[0]-t.p)),pics=[];
+  document.body.classList.toggle('past',cur<today);$('#snap small').textContent=cur===today&&t.n?'今天 '+r1(t.k)+' 千卡':'';
+  const card=(c,key,m)=>{const r=m&&m.r,P=m?m.ids.filter(i=>L[i].j):[],wait=m&&(!m.ok||m.ids.some(i=>W[i])),up=wait&&m.ids.some(mine),open=r&&fopen===key,
+      st=!wait?'':up?(C.bad?'云端钥匙用不了了，先存在手机里':sending?'正在上传…':'还没传上去，有网会自动传'):left>0?(r?'正在重新估…':'正在估，约 20 秒，可以先关掉'):'还没估出来，电脑开着时会自动补上',
+      words=m?m.ids.map(i=>L[i].u).filter(Boolean).join('；'):'',name=r?r.i.map(x=>esc(x[0])).join('、')||'没看出是什么':esc(words);pics.push(...P);
+    return`<div class="food${wait?' wait':''}" data-c="${c}"><div class="top">${m?`<button data-fm="${key}" aria-expanded="${moving===key}" aria-label="${SLOT[c]}，点一下改成别的餐">${SLOT[c]}</button>`:`<button disabled>${SLOT[c]}</button>`}<span>${r?`<b class="num">${r1(r.k)}</b> 千卡`:''}</span></div>${
+      m&&moving===key?`<div class="mv">改成${Object.keys(SLOT).filter(x=>x!==c).map(x=>`<button data-to="${x}">${SLOT[x]}</button>`).join('')}</div>`:''}${
+      r?`<button class="what" data-fo="${key}" aria-expanded="${!!open}">${name}</button>`:name?`<p>${name}</p>`:''}${
+      open?'<ul>'+r.i.map(x=>`<li><span>${esc(x[0])} ${r1(x[1])} g</span><span>${r1(x[2])} 千卡，蛋白质 ${r1(x[3])} g</span></li>`).join('')+'</ul>'+(words?`<p>你写的：${esc(words)}</p>`:''):''}${
+      st?`<p class="st">${st}</p>`:r&&r.t?`<p>${esc(r.t)}</p>`:''}${
+      P.length?'<div class="pics">'+P.map(i=>`<span class="pic">${T[i]?`<img src="${T[i]}" alt="">`:'照片'}${P.length>1?`<button data-f1="${i}" aria-label="删掉这张照片"><i>×</i></button>`:''}</span>`).join('')+'</div>':''}<div class="do"><button data-fp="${c}">${P.length?'再加照片':'加照片'}</button><button data-fe="${key}">${m?'改一下':'打字写'}</button>${m?`<button data-fd="${key}">删掉</button>`:'<button data-fx="1">不记了</button>'}</div></div>`},
+    has=c=>M.find(m=>m.c===c),none=Object.keys(SLOT).filter(c=>!has(c)&&c!==blank);
+  $('#eat').innerHTML='<h2>吃的</h2><p>'+(t.n?`<b>${r1(t.k)}</b> 千卡，蛋白质 <b>${r1(t.p)}</b> g。${t.k>EAT.k[1]?'超了约 '+r1(t.k-EAT.k[1])+' 千卡':t.k>=EAT.k[0]?'热量正好':(cur<today?'比目标少约 ':'还能吃约 ')+r1(EAT.k[0]-t.k)+' 千卡'}${need?'，蛋白质还差约 '+need+' g':'，蛋白质够了'}`:`目标 ${EAT.k.join('～')} 千卡，蛋白质 ${EAT.p.join('～')} g`)+'</p>'+
+    Object.keys(SLOT).filter(c=>has(c)||c===blank).map(c=>card(c,cur+'_'+c,has(c))).join('')+(none.length?'<div id="more">'+none.map(c=>`<button data-fn="${c}">＋${SLOT[c]}</button>`).join('')+'</div>':'');
+  minis(pics);
   const Y=S.body||{},y=Y[cur]||{};for(const[s,f]of[['#kg','w'],['#cm','c']]){const e=$(s),last=Object.keys(Y).filter(d=>d<cur&&Y[d][f]).sort().at(-1);if(document.activeElement!==e)e.value=y[f]||'';e.placeholder=last?Y[last][f]:'—'}
-  const w=weekly(S,L,cur,today),n=(x,d=1)=>x.toFixed(d),dif=(a,b,u)=>{const d=Math.round((a-b)*10)/10;return a&&b?d?`，比上${u} ${d>0?'+':'−'}${n(Math.abs(d))}`:`，和上${u}一样`:''},md=k=>day(k).getMonth()+1+' 月 '+day(k).getDate()+' 日';
+  const w=weekly(S,L,G,cur,today),n=(x,d=1)=>x.toFixed(d),dif=(a,b,u)=>{const d=Math.round((a-b)*10)/10;return a&&b?d?`，比上${u} ${d>0?'+':'−'}${n(Math.abs(d))}`:`，和上${u}一样`:''},md=k=>day(k).getMonth()+1+' 月 '+day(k).getDate()+' 日';
   $('#wk summary').textContent=(w.to<today?'那周':'本周')+'小结';
   $('#wk div').innerHTML=`<dl><dt>日期</dt><dd>${md(w.from)}到 ${md(w.to)}</dd><dt>训练</dt><dd>${w.plan?`该练 ${w.plan} 次，练了 ${w.did} 次`:'还没到训练日'}</dd><dt>吃的</dt><dd>${w.eat?`平均每天 ${w.k} 千卡，蛋白质 ${w.p} g（按记全的 ${w.eat} 天算${w.part?`，${w.part} 天没记全没算`:''}）`:w.part?w.part+' 天有记录，但都没记全':'还没记'}</dd><dt>体重</dt><dd>${w.w?`平均 ${n(w.w)} 公斤${dif(w.w,w.w1,'周')}`:'这周称两次以上才算平均'}</dd><dt>腰围</dt><dd>${w.c?`${n(w.c)} 厘米${dif(w.c,w.c0,'次')}`:'这周还没量'}</dd></dl>${w.tip.map(t=>`<p>${t}</p>`).join('')}`}
 function weigh(s,f,ok,msg){const v=$(s).value.trim().replace(/[，。,]/g,'.'),x=/^\d+(\.\d*)?$/.test(v)?Math.round(+v*10)/10:NaN,y={...(S.body||{})[cur]};if(v===String(y[f]||''))return;
@@ -449,7 +496,7 @@ $('#kbox').addEventListener('close',()=>$('#kbox input').value='');
 /* 新版本在后台下载好以后，下次切回来时换上，用着的时候不会突然刷新 */
 let reg=null,swap=false;
 document.addEventListener('visibilitychange',()=>{if(document.hidden){for(const a of WC)if(document.activeElement===$(a[0]))weigh(...a);if(timer)sync(0);return} // 填完体重直接锁屏，也要存上
-  sync(500);feed();const n=bjDay();if(n!==today){today=cur=n;if(mon)mon=n.slice(0,7);draw()}
+  sync(500);feed();const n=bjDay();if(n!==today){today=cur=n;blank=moving='';if(mon)mon=n.slice(0,7);draw()}
   if(picking){clearTimeout(pt);pt=setTimeout(()=>picking=false,5000);return} // 刚拍完照回来，这时换新版会把照片弄丢；有时系统不通知“取消了”，5 秒后自己放开
   if(reg&&reg.waiting){swap=true;return reg.waiting.postMessage('SKIP')}if(reg)reg.update().catch(()=>{})});
 if(navigator.standalone===false)$('#add').style.display='block';
