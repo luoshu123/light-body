@@ -27,7 +27,7 @@ main{padding:14px 16px calc(env(safe-area-inset-bottom) + 108px)}h1{font-size:25
 .row{display:grid;grid-template-columns:1fr auto;background:var(--card);border-radius:16px;margin-bottom:8px;overflow:hidden}
 .tick{display:flex;align-items:center;gap:14px;padding:12px 4px 12px 14px;min-height:62px;min-width:0}.tick i{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid #5b6b76;display:grid;place-items:center;font-style:normal;color:transparent}
 .tick b{display:block;font-weight:600}.tick small{color:var(--sub);font-size:14px;display:block}.on .tick i{background:var(--hot);border-color:var(--hot);color:#2a1508;font-weight:700}.on .tick b{color:var(--hot)}
-.how{padding:0 16px;color:var(--sub);font-size:14px}.cue{grid-column:1/-1;margin:0;padding:0 16px 14px 58px;color:var(--ink);font-size:15px}
+.how{padding:0 16px;color:var(--sub);font-size:14px}.cue{grid-column:1/-1;margin:0;padding:0 16px 14px 58px;color:var(--ink);font-size:15px}.vid{display:block;margin-top:10px;color:var(--gold);font-size:14px;text-decoration:none}
 #sore{display:block;margin:14px auto 0;color:var(--sub);padding:10px 16px;border:1px solid var(--line);border-radius:22px;font-size:15px}
 #sync{text-align:center;color:var(--sub);font-size:13px;margin:16px 0 0}#keep{display:flex;justify-content:center;gap:4px;margin:6px 0 18px}#keep button{color:var(--sub);font-size:14px;padding:10px 14px;text-decoration:underline;text-underline-offset:3px}dialog{margin:calc(env(safe-area-inset-top) + 16px + var(--up,0px)) auto auto;width:calc(100% - 40px);max-width:480px;border:0;border-radius:18px;padding:18px;background:var(--card);color:var(--ink)}dialog::backdrop{background:#0009}dialog p{margin:0 0 10px;font-weight:600}dialog textarea,dialog input{width:100%;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;resize:none;-webkit-user-select:text;user-select:text}dialog div{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}dialog button{padding:11px 20px;border-radius:14px}#yes,#kyes,#nyes{background:var(--hot);color:#2a1508;font-weight:700}
 #src{text-align:center;color:var(--sub);font-size:12px;margin:0}#src a{color:inherit}
@@ -248,6 +248,25 @@ const CARDIO=[
 {id:'brisk',n:'快走',p:['gastroc','soleus','tibant'],s:['gmax','gmed','vl','vm','rf','semit','semim','bf_l']},
 {id:'walk',n:'走路 30 分钟',p:['soleus'],s:['gastroc','gmed','gmax','tibant']},
 ];
+/* 动作视频：都在 B 站、免费，12-29 截帧核对过演示的就是这个动作。[BV 号, 链接上写的字] */
+const VIDEO={
+bss:[['BV12Hpez1EVv','看视频 · 5 分钟（外国教练，中文字幕）']],
+pushup:[['BV17T4y1o7mj','看视频 · 6 分钟（做不了几个也能跟着练）']],
+bandpd:[['BV1PE41137bL','带子怎么挂门上才牢 · 2 分钟'],['BV1s1421b71f','下拉动作 · 8 分钟（健身房器械版，手臂动作一样）']],
+bandrow:[['BV1wp4y1a7Gd','看视频 · 20 秒（坐地上绕脚，和绕门把手一样）']],
+bridge:[['BV19T4y1c7c9','看视频 · 2 分钟']],
+lateral:[['BV18o4y147RH','看视频 · 4 分钟']],
+pullapart:[['BV1ut4y1V7Vu','看视频 · 1 分钟']],
+curl:[['BV1Fb411r7mr','看视频 · 2 分钟']],
+ohext:[['BV1ZW411o7zv','看视频 · 1 分钟']],
+deadbug:[['BV1bg4y1i7rk','看视频 · 3 分钟']],
+birddog:[['BV1ne411W7MV','看视频 · 2 分钟']],
+plank:[['BV1Q34y1j79r','看视频 · 5 分钟']],
+sideplank:[['BV1Bf4y1k7Fk','看视频 · 3 分钟']],
+crunch:[['BV115411d7MG','看视频 · 4 分钟']],
+revcrunch:[['BV1H441157u7','看视频 · 1 分钟']],
+breath:[['BV1S9WrenE3V','看视频 · 3 分钟（腰疼期间的做法）']],
+};
 /* 排期：一三五力量，二慢跑，六快走（游泳天冷先搁置，暖和了把 brisk 换回 swim），四、日休息 */
 function plan(k,sore){
   const w=day(k).getDay(),L=(id,q)=>({id,q});
@@ -363,7 +382,7 @@ function draw(){
   $('#title').textContent=(cur===today?'':fut?day(cur).getMonth()+1+' 月 '+day(cur).getDate()+' 日：':'补打卡：'+(day(cur).getMonth()+1)+' 月 '+day(cur).getDate()+' 日，')+P.t;$('#sub').textContent=fut?'还没到，先看看要做什么'+(P.d?'。'+P.d:''):has?(cur===today?'今天已经打卡了，多做的都是赚的':'这天已经打卡了'):P.rest||P.t==='养腰'?P.d:'做 1 组就算打卡'+(P.d?'。'+P.d:'');
   $('#back2').style.display=two?'block':'none';$('#back2').textContent=has?'双倍经验已经加上了':'欢迎回来，这次打卡经验双倍';
   const items=[...P.items,...r.e.filter(id=>X[id]&&!P.items.some(i=>i.id===id)).map(id=>({id,q:''}))];
-  $('#list').innerHTML=items.map(i=>{const on=r.e.includes(i.id),e=X[i.id];return`<div class="row ${on?'on':''}"><button class="tick" data-x="${i.id}" aria-pressed="${on}" ${fut?'disabled':''}><i>✓</i><span><b>${e.n}</b><small>${i.q}</small></span></button>${e.c?`<button class="how" data-h="${i.id}">${open===i.id?'收起':'怎么做'}</button>`:''}${open===i.id?`<p class="cue">${e.c}</p>`:''}</div>`}).join('');
+  $('#list').innerHTML=items.map(i=>{const on=r.e.includes(i.id),e=X[i.id];return`<div class="row ${on?'on':''}"><button class="tick" data-x="${i.id}" aria-pressed="${on}" ${fut?'disabled':''}><i>✓</i><span><b>${e.n}</b><small>${i.q}</small></span></button>${e.c?`<button class="how" data-h="${i.id}">${open===i.id?'收起':'怎么做'}</button>`:''}${open===i.id?`<p class="cue">${e.c}${(VIDEO[i.id]||[]).map(([b,t])=>`<a class="vid" href="https://www.bilibili.com/video/${b}" target="_blank" rel="noopener">▶ ${t}</a>`).join('')}</p>`:''}</div>`}).join('');
   const left=P.items.filter(i=>!r.e.includes(i.id)).length,A=$('#all');A.className=fut?'back':'';A.disabled=!fut&&!left;A.textContent=fut?'回到今天':left?(P.items.length===1?'做完了':has?'剩下的也做完了':'全部做完了'):cur===today?'今天全部完成':'全部完成';
   $('#sore').textContent=r.s?'腰好了，换回原来的安排':'今天腰不舒服';$('#sore').style.display=cur<START||fut?'none':'block';
   document.body.classList.toggle('fut',fut);if(!fut)food();
